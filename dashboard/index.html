@@ -2439,15 +2439,16 @@
         },
         geo3D: {
           map: 'taiwan_counties',
-          regionHeight: 2.2,
-          boxWidth: 74,
-          boxDepth: 128,
+          regionHeight: 2.8,
+          boxWidth: 76,
+          boxDepth: 126,
           boxHeight: 36,
+          shading: 'lambert',
           itemStyle: {
             color: '#dbeafe',
-            opacity: 0.97,
-            borderWidth: 1.3,
-            borderColor: '#0284c7'
+            opacity: 0.98,
+            borderWidth: 1.0,
+            borderColor: '#3b82f6'
           },
           emphasis: {
             label: {
@@ -2456,9 +2457,9 @@
                 color: '#0f172a',
                 fontSize: 14,
                 fontWeight: 'bold',
-                backgroundColor: 'rgba(255,255,255,0.88)',
-                padding: [2, 5],
-                borderRadius: 3
+                backgroundColor: 'rgba(255,255,255,0.92)',
+                padding: [3, 7],
+                borderRadius: 4
               }
             },
             itemStyle: {
@@ -2472,33 +2473,40 @@
             distance: mapCameraDistance,
             alpha: mapCameraAlpha,
             beta: mapCameraBeta,
-            minAlpha: 22,
-            maxAlpha: 82,
-            minBeta: -32,
-            maxBeta: 32,
+            minAlpha: 18,
+            maxAlpha: 85,
+            minBeta: -45,
+            maxBeta: 45,
             center: mapCameraCenter,
-            minDistance: 40,
-            maxDistance: 170,
-            damping: 0.85
+            minDistance: 36,
+            maxDistance: 180,
+            rotateSensitivity: 1.6,
+            zoomSensitivity: 1.4,
+            panSensitivity: 1.2,
+            damping: 0.35
           },
           light: {
             main: {
-              intensity: 1.25,
+              intensity: 1.35,
               shadow: true,
               shadowQuality: 'high',
-              alpha: 50,
-              beta: 30
+              alpha: 52,
+              beta: 32
             },
             ambient: {
-              intensity: 0.58
+              intensity: 0.62
             }
           }
         },
         series: [barSeriesObj]
       };
 
-      sandbox3DChart.setOption(option, true);
-      isGeo3DSceneMounted = true;
+      if (isGeo3DSceneMounted && !forceCameraReset) {
+        sandbox3DChart.setOption({ series: [barSeriesObj] }, false);
+      } else {
+        sandbox3DChart.setOption(option, true);
+        isGeo3DSceneMounted = true;
+      }
       sandbox3DChart.off('click');
       sandbox3DChart.on('click', function (params) {
         if (!params.data) return;
