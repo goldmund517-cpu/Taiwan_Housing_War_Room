@@ -14,179 +14,60 @@
   <script src="../data/dashboard_data.js"></script>
   <script src="../data/taiwan_map_geo.js"></script>
   <style>
-    :root {
-      --bg-grad-start: #dff0ff;
-      --bg-grad-mid: #eef7ff;
-      --bg-grad-end: #e2effc;
-      --grid-line-color: rgba(2, 132, 199, 0.065);
-      --grid-dot-color: rgba(2, 132, 199, 0.14);
-    }
-    body.theme-blueprint {
-      --bg-grad-start: #bae6fd;
-      --bg-grad-mid: #e0f2fe;
-      --bg-grad-end: #c7d2fe;
-      --grid-line-color: rgba(2, 132, 199, 0.22);
-      --grid-dot-color: rgba(30, 64, 175, 0.32);
-    }
-    body.theme-warmtown {
-      --bg-grad-start: #ffe4e6;
-      --bg-grad-mid: #fff7ed;
-      --bg-grad-end: #f3e8ff;
-      --grid-line-color: rgba(225, 29, 72, 0.07);
-      --grid-dot-color: rgba(217, 119, 6, 0.18);
+    html {
+      font-size: 16px;
     }
     body {
-      background-color: #eaf4ff;
-      background-image:
-        radial-gradient(var(--grid-dot-color) 1.25px, transparent 1.25px),
-        linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px),
-        linear-gradient(155deg, var(--bg-grad-start) 0%, var(--bg-grad-mid) 52%, var(--bg-grad-end) 100%);
-      background-size: 28px 28px, 56px 56px, 56px 56px, 100% 100%;
+      background: linear-gradient(155deg, #eaf4ff 0%, #f5f9ff 50%, #e6f1fc 100%);
       background-attachment: fixed;
       color: #1e293b;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, sans-serif;
-      position: relative;
+      font-size: 16px;
+      line-height: 1.6;
       overflow-x: hidden;
     }
     .soft-card {
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(186, 230, 253, 0.95);
-      box-shadow:
-        0 10px 28px -6px rgba(14, 116, 144, 0.09),
-        0 2px 6px -1px rgba(2, 132, 199, 0.05),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-      position: relative;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    /* Tactical War Room Corner Brackets on Cards */
-    .warroom-hud-card::before,
-    .warroom-hud-card::after {
-      content: "";
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      opacity: 0.55;
-    }
-    .warroom-hud-card::before {
-      top: 8px;
-      left: 8px;
-      border-top: 2px solid #0284c7;
-      border-left: 2px solid #0284c7;
-      border-top-left-radius: 4px;
-    }
-    .warroom-hud-card::after {
-      bottom: 8px;
-      right: 8px;
-      border-bottom: 2px solid #0284c7;
-      border-right: 2px solid #0284c7;
-      border-bottom-right-radius: 4px;
-    }
-    .warroom-hud-card:hover::before,
-    .warroom-hud-card:hover::after {
-      width: 18px;
-      height: 18px;
-      opacity: 0.95;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #cbe0f7;
+      box-shadow: 0 8px 24px -6px rgba(14, 116, 144, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .soft-panel-blue {
-      background: linear-gradient(135deg, rgba(240, 247, 255, 0.94) 0%, rgba(230, 242, 255, 0.94) 100%);
-      backdrop-filter: blur(10px);
-      border: 1px solid #93c5fd;
-      box-shadow: 0 8px 24px -6px rgba(2, 132, 199, 0.12);
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 100%);
+      border: 1px solid #a5cdf8;
+      box-shadow: 0 6px 20px -6px rgba(2, 132, 199, 0.10);
     }
     .card-hover-sky:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: #0284c7;
-      box-shadow: 0 16px 32px -8px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.16);
     }
     .card-hover-amber:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: #d97706;
-      box-shadow: 0 16px 32px -8px rgba(217, 119, 6, 0.20);
+      box-shadow: 0 12px 26px -6px rgba(217, 119, 6, 0.15);
     }
     .card-hover-rose:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: #e11d48;
-      box-shadow: 0 16px 32px -8px rgba(225, 29, 72, 0.20);
+      box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.15);
     }
     .tab-btn-active {
-      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 55%, #3730a3 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
       color: #ffffff;
       border-color: #1e40af;
-      box-shadow: 0 6px 18px -2px rgba(29, 78, 216, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      transform: translateY(-1px);
-      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
     }
     .tab-btn-inactive {
-      background: linear-gradient(135deg, rgba(254, 249, 195, 0.88) 0%, rgba(224, 242, 254, 0.92) 55%, rgba(237, 233, 254, 0.88) 100%);
-      color: #0f172a;
-      border-color: #7dd3fc;
-      box-shadow: 0 3px 10px -2px rgba(14, 116, 144, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      background: #f0f7ff;
+      color: #1e293b;
+      border-color: #bae6fd;
     }
     .tab-btn-inactive:hover {
-      background: linear-gradient(135deg, #fef08a 0%, #bae6fd 60%, #ddd6fe 100%);
+      background: #e0f2fe;
       color: #0369a1;
-      border-color: #0284c7;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px -3px rgba(2, 132, 199, 0.22);
+      border-color: #38bdf8;
     }
-    .cartoon-header-banner {
-      background: linear-gradient(112deg, #bae6fd 0%, #dbeafe 26%, #fef3c7 58%, #fde68a 78%, #fbcfe8 100%);
-      border-bottom: 2px solid #7dd3fc;
-      box-shadow: 0 8px 25px -6px rgba(2, 132, 199, 0.18);
-      transition: background 0.4s ease, border-color 0.4s ease;
-    }
-    body.theme-blueprint .cartoon-header-banner {
-      background:
-        linear-gradient(to right, rgba(2, 132, 199, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(2, 132, 199, 0.16) 1px, transparent 1px),
-        linear-gradient(115deg, #bae6fd 0%, #7dd3fc 35%, #93c5fd 70%, #c7d2fe 100%);
-      background-size: 20px 20px, 20px 20px, 100% 100%;
-      border-bottom: 2px solid #0284c7;
-    }
-    body.theme-warmtown .cartoon-header-banner {
-      background: linear-gradient(112deg, #fecdd3 0%, #fed7aa 32%, #fef08a 62%, #e9d5ff 100%);
-      border-bottom: 2px solid #fb7185;
-      box-shadow: 0 8px 25px -6px rgba(225, 29, 72, 0.18);
-    }
-    @keyframes spinWheel {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .ferris-spin {
-      animation: spinWheel 26s linear infinite;
-      transform-origin: center;
-      transform-box: fill-box;
-    }
-    /* Cute Background Animations */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) translateX(0px); }
-      50% { transform: translateY(-8px) translateX(6px); }
-    }
-    @keyframes floatBalloon {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-14px) rotate(1.5deg); }
-    }
-    @keyframes windowTwinkle {
-      0%, 100% { opacity: 0.92; fill: #fde047; }
-      50% { opacity: 0.45; fill: #fef08a; }
-    }
-    @keyframes radarPulse {
-      0% { transform: scale(0.92); opacity: 0.65; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
-    }
-    .cloud-float-1 { animation: floatSlow 9s ease-in-out infinite; }
-    .cloud-float-2 { animation: floatSlow 12s ease-in-out infinite 2s; }
-    .balloon-float { animation: floatBalloon 7.5s ease-in-out infinite; transform-origin: center; }
-    .win-twinkle-1 { animation: windowTwinkle 4s ease-in-out infinite; }
-    .win-twinkle-2 { animation: windowTwinkle 5.5s ease-in-out infinite 1.7s; }
-    .radar-ring { animation: radarPulse 2.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
-
     input[type="range"] {
       accent-color: #0284c7;
     }
@@ -206,509 +87,55 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-200 selection:text-sky-950 pb-16">
+<body class="min-h-screen antialiased selection:bg-sky-200 selection:text-sky-950 pb-10">
 
-  <!-- ======================================================================= -->
-  <!-- MULTI-SCENE ILLUSTRATED BACKGROUND LAYER (3 DISTINCT VISUAL WORLDS)     -->
-  <!-- ======================================================================= -->
-  <div id="cute-housing-bg-layer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none transition-opacity duration-500" style="opacity: 1;">
-
-    <!-- [SCENE 0: 溫馨小鎮插畫 (預設完整保留)] -->
-    <div id="bg-scene-0" class="absolute inset-0">
-      <!-- Top Left Soft Sun / Radar Halo & Floating Cute Clouds -->
-      <svg class="absolute top-16 left-4 w-80 h-52 opacity-75" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Tactical Radar Circles + Warm Sun -->
-        <circle cx="65" cy="65" r="46" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
-        <circle cx="65" cy="65" r="32" fill="url(#sunGlow)" opacity="0.55"/>
-        <!-- Cute Cloud 1 -->
-        <g class="cloud-float-1" opacity="0.85">
-          <path d="M95 82C95 70.9543 103.954 62 115 62C123.7 62 131.098 67.5561 133.847 75.3189C135.489 74.4765 137.35 74 139.32 74C145.948 74 151.32 79.3726 151.32 86C151.32 86.41 151.299 86.8152 151.259 87.2143C156.256 88.8562 159.86 93.5569 159.86 99.1C159.86 106.004 154.264 111.6 147.36 111.6H86.5C78.4919 111.6 72 105.108 72 97.1C72 89.6476 77.619 83.5082 84.8632 82.6967C87.6486 78.6095 91.09 82 95 82Z" fill="white" fill-opacity="0.85"/>
-        </g>
-        <!-- Cute Mini House Hot Air Balloon -->
-        <g class="balloon-float" transform="translate(215, 22)">
-          <circle cx="28" cy="26" r="22" fill="url(#balloonGrad)" stroke="#0284c7" stroke-width="1.5"/>
-          <path d="M18 24L28 15L38 24H35V33H21V24H18Z" fill="#ffffff" fill-opacity="0.92"/>
-          <rect x="26" y="26" width="4" height="5" rx="1" fill="#f59e0b"/>
-          <line x1="22" y1="47" x2="24" y2="54" stroke="#0369a1" stroke-width="1.2"/>
-          <line x1="34" y1="47" x2="32" y2="54" stroke="#0369a1" stroke-width="1.2"/>
-          <rect x="22" y="54" width="12" height="8" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
-        </g>
-        <defs>
-          <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(65 65) rotate(90) scale(34)">
-            <stop stop-color="#fde047"/>
-            <stop offset="1" stop-color="#bae6fd" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="balloonGrad" x1="6" y1="4" x2="50" y2="48" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#38bdf8"/>
-            <stop offset="1" stop-color="#0284c7"/>
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <!-- Top Right Floating Clouds & Compass HUD Decoration -->
-      <svg class="absolute top-20 right-6 w-72 h-48 opacity-70 hidden md:block" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="215" cy="60" r="38" stroke="#0284c7" stroke-width="1" stroke-dasharray="3 5" opacity="0.35"/>
-        <circle cx="215" cy="60" r="26" stroke="#0284c7" stroke-width="1" opacity="0.25"/>
-        <path d="M215 16V104M171 60H259" stroke="#0284c7" stroke-width="0.8" opacity="0.25"/>
-        <g class="cloud-float-2" opacity="0.85">
-          <path d="M55 68C55 57.5066 63.5066 49 74 49C82.4184 49 89.5612 54.477 92.0449 62.062C93.8414 61.0695 95.9052 60.5 98.1 60.5C105.004 60.5 110.6 66.0964 110.6 73C110.6 73.502 110.57 73.9972 110.513 74.4838C115.206 76.2995 118.54 80.8511 118.54 86.18C118.54 93.0946 112.935 98.7 106.02 98.7H48C40.268 98.7 34 92.432 34 84.7C34 77.3199 39.7135 71.2738 46.9604 70.7376C49.2544 67.8551 52.01 68 55 68Z" fill="white" fill-opacity="0.85"/>
-        </g>
-      </svg>
-
-      <!-- Bottom Horizon: Cute Illustrated Taiwan Housing Neighborhood, Trees & Taipei 101 Skyline -->
-      <svg class="absolute bottom-0 left-0 w-full h-44 sm:h-52 opacity-85" viewBox="0 0 1920 220" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 185Q260 120 580 168T1220 155T1920 170V220H0V185Z" fill="#cfe8fc" opacity="0.55"/>
-        <path d="M0 195Q420 148 860 182T1620 165T1920 190V220H0V195Z" fill="#bae0fb" opacity="0.65"/>
-        <g opacity="0.88">
-          <rect x="48" y="148" width="52" height="46" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
-          <path d="M40 150L74 120L108 150H40Z" fill="#fb7185" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="58" y="158" width="12" height="12" rx="2" class="win-twinkle-1" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
-          <rect x="76" y="158" width="12" height="12" rx="2" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.2"/>
-          <rect x="68" y="176" width="12" height="18" rx="1.5" fill="#7dd3fc"/>
-          <rect x="119" y="174" width="5" height="20" fill="#94a3b8"/>
-          <circle cx="121.5" cy="166" r="14" fill="#6ee7b7" stroke="#10b981" stroke-width="1.5"/>
-          <circle cx="115" cy="171" r="9" fill="#a7f3d0"/>
-          <rect x="144" y="128" width="58" height="66" rx="3" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/>
-          <path d="M136 130L173 100L210 130H136Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="184" y="104" width="8" height="16" fill="#f59e0b"/>
-          <rect x="155" y="138" width="14" height="12" rx="2" class="win-twinkle-2" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
-          <rect x="176" y="138" width="14" height="12" rx="2" class="win-twinkle-1" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
-          <rect x="155" y="156" width="14" height="12" rx="2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
-          <rect x="176" y="156" width="14" height="12" rx="2" class="win-twinkle-2" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
-          <rect x="167" y="176" width="12" height="18" rx="2" fill="#38bdf8"/>
-          <rect x="218" y="110" width="64" height="84" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
-          <rect x="214" y="104" width="72" height="8" rx="3" fill="#0284c7"/>
-          <rect x="228" y="120" width="10" height="10" rx="1.5" class="win-twinkle-1" fill="#fde047"/>
-          <rect x="245" y="120" width="10" height="10" rx="1.5" fill="#bae6fd"/>
-          <rect x="262" y="120" width="10" height="10" rx="1.5" class="win-twinkle-2" fill="#fde047"/>
-          <rect x="228" y="136" width="10" height="10" rx="1.5" fill="#bae6fd"/>
-          <rect x="245" y="136" width="10" height="10" rx="1.5" class="win-twinkle-1" fill="#fde047"/>
-          <rect x="262" y="136" width="10" height="10" rx="1.5" fill="#bae6fd"/>
-          <rect x="228" y="152" width="10" height="10" rx="1.5" class="win-twinkle-2" fill="#fde047"/>
-          <rect x="245" y="152" width="10" height="10" rx="1.5" class="win-twinkle-1" fill="#fde047"/>
-          <rect x="262" y="152" width="10" height="10" rx="1.5" fill="#bae6fd"/>
-          <rect x="242" y="172" width="16" height="22" rx="2" fill="#0284c7"/>
-          <rect x="298" y="152" width="48" height="42" rx="3" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
-          <path d="M291 154L322 126L353 154H291Z" fill="#34d399" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="322" cy="143" r="5" class="win-twinkle-1" fill="#fde047"/>
-          <rect x="308" y="162" width="12" height="12" rx="2" class="win-twinkle-2" fill="#fde047"/>
-          <rect x="326" y="164" width="10" height="30" rx="1.5" fill="#6ee7b7"/>
-        </g>
-        <g opacity="0.88">
-          <g transform="translate(1545, 36)">
-            <line x1="28" y1="0" x2="28" y2="22" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-            <rect x="20" y="22" width="16" height="14" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
-            <path d="M12 36H44L39 62H17L12 36Z" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
-            <path d="M10 62H46L40 88H16L10 62Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
-            <path d="M8 88H48L41 114H15L8 88Z" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
-            <rect x="13" y="114" width="30" height="44" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
-            <rect x="22" y="44" width="12" height="6" rx="1" class="win-twinkle-1" fill="#fde047"/>
-            <rect x="22" y="70" width="12" height="6" rx="1" class="win-twinkle-2" fill="#fde047"/>
-            <rect x="22" y="96" width="12" height="6" rx="1" class="win-twinkle-1" fill="#fde047"/>
-          </g>
-          <rect x="1620" y="144" width="62" height="50" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
-          <path d="M1612 146L1651 115L1690 146H1612Z" fill="#60a5fa" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="1632" y="155" width="14" height="14" rx="2" class="win-twinkle-1" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
-          <rect x="1654" y="155" width="14" height="14" rx="2" class="win-twinkle-2" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
-          <rect x="1645" y="175" width="12" height="19" rx="1.5" fill="#93c5fd"/>
-          <rect x="1700" y="172" width="5" height="22" fill="#94a3b8"/>
-          <circle cx="1702.5" cy="163" r="15" fill="#6ee7b7" stroke="#10b981" stroke-width="1.5"/>
-          <rect x="1726" y="118" width="58" height="76" rx="4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
-          <path d="M1720 120L1755 96L1790 120H1720Z" fill="#818cf8" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="1736" y="130" width="11" height="11" rx="2" class="win-twinkle-2" fill="#fde047"/>
-          <rect x="1753" y="130" width="11" height="11" rx="2" fill="#c7d2fe"/>
-          <rect x="1736" y="148" width="11" height="11" rx="2" fill="#c7d2fe"/>
-          <rect x="1753" y="148" width="11" height="11" rx="2" class="win-twinkle-1" fill="#fde047"/>
-          <rect x="1748" y="172" width="14" height="22" rx="2" fill="#6366f1"/>
-          <rect x="1802" y="150" width="54" height="44" rx="3" fill="#ffffff" stroke="#fb7185" stroke-width="2"/>
-          <path d="M1795 152L1829 124L1863 152H1795Z" fill="#fda4af" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="1813" y="160" width="12" height="12" rx="2" class="win-twinkle-1" fill="#fde047"/>
-          <rect x="1832" y="160" width="12" height="12" rx="2" class="win-twinkle-2" fill="#fde047"/>
-        </g>
-        <rect x="0" y="194" width="1920" height="26" fill="#bae6fd" opacity="0.7"/>
-        <line x1="0" y1="194" x2="1920" y2="194" stroke="#38bdf8" stroke-width="2" opacity="0.65"/>
-      </svg>
-    </div>
-
-    <!-- [SCENE 1: 建築工程與吊車藍圖 (Tower Cranes & Isometric Wireframe City)] -->
-    <div id="bg-scene-1" class="absolute inset-0 hidden">
-      <!-- Top Left Giant Yellow Tower Crane & Architectural Blueprint Compass -->
-      <svg class="absolute top-16 left-2 w-96 h-72 opacity-85" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Blueprint Dimension Rings -->
-        <circle cx="95" cy="95" r="68" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.5"/>
-        <circle cx="95" cy="95" r="48" stroke="#1d4ed8" stroke-width="1.2" opacity="0.4"/>
-        <!-- Giant Yellow Tower Crane -->
-        <g transform="translate(20, 18)">
-          <!-- Vertical Mast -->
-          <rect x="42" y="25" width="16" height="220" fill="#fef08a" fill-opacity="0.5" stroke="#ca8a04" stroke-width="2"/>
-          <path d="M42 40L58 56M58 40L42 56M42 72L58 88M58 72L42 88M42 104L58 120M58 104L42 120M42 136L58 152M58 136L42 152" stroke="#ca8a04" stroke-width="1.5"/>
-          <!-- Horizontal Jib Boom -->
-          <rect x="10" y="24" width="240" height="12" fill="#facc15" stroke="#b45309" stroke-width="2"/>
-          <path d="M50 8L15 24M50 8L195 24" stroke="#0369a1" stroke-width="1.8"/>
-          <rect x="38" y="18" width="24" height="18" rx="3" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Hanging Hook & Prefab House Module -->
-          <line x1="185" y1="36" x2="185" y2="95" stroke="#0369a1" stroke-width="2" stroke-dasharray="3 2"/>
-          <g class="balloon-float" transform="translate(152, 92)">
-            <rect x="0" y="12" width="66" height="42" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/>
-            <path d="M-6 12L33 -10L72 12H-6Z" fill="#38bdf8" fill-opacity="0.45" stroke="#0369a1" stroke-width="2"/>
-            <text x="10" y="37" fill="#0369a1" font-size="11" font-family="monospace" font-weight="bold">CAD-2025</text>
-          </g>
-        </g>
-      </svg>
-
-      <!-- Bottom Horizon: Architectural Wireframe Skyscrapers, Bridges & Dimension Callouts -->
-      <svg class="absolute bottom-0 left-0 w-full h-56 opacity-90" viewBox="0 0 1920 240" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Blueprint Grid Baseline -->
-        <line x1="0" y1="210" x2="1920" y2="210" stroke="#0284c7" stroke-width="2.5"/>
-        <line x1="0" y1="222" x2="1920" y2="222" stroke="#0369a1" stroke-width="1" stroke-dasharray="8 4"/>
-
-        <!-- Left Wireframe 3D Isometric Towers & Truss Bridge -->
-        <g stroke="#0369a1" stroke-width="1.8" opacity="0.85">
-          <!-- Isometric Building 1 -->
-          <polygon points="60,210 60,95 115,70 115,210" fill="#bae6fd" fill-opacity="0.45"/>
-          <polygon points="115,210 115,70 165,95 165,210" fill="#7dd3fc" fill-opacity="0.45"/>
-          <line x1="60" y1="120" x2="115" y2="95"/><line x1="115" y1="95" x2="165" y2="120"/>
-          <line x1="60" y1="150" x2="115" y2="125"/><line x1="115" y1="125" x2="165" y2="150"/>
-          <line x1="60" y1="180" x2="115" y2="155"/><line x1="115" y1="155" x2="165" y2="180"/>
-          <!-- Dimension Line -->
-          <line x1="38" y1="70" x2="38" y2="210" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <text x="8" y="145" fill="#be123c" font-size="12" font-family="monospace" font-weight="bold">H=148m</text>
-
-          <!-- Wireframe Pitched House Blueprint -->
-          <rect x="200" y="140" width="95" height="70" fill="#e0f2fe" fill-opacity="0.6"/>
-          <polygon points="190,140 247,98 305,140" fill="#93c5fd" fill-opacity="0.5"/>
-          <line x1="247" y1="98" x2="247" y2="210" stroke-dasharray="4 4"/>
-          <circle cx="247" cy="124" r="10" fill="none"/>
-
-          <!-- Steel Arch Bridge Blueprint -->
-          <path d="M330 210Q430 115 530 210" stroke="#0284c7" stroke-width="3" fill="none"/>
-          <line x1="330" y1="185" x2="530" y2="185" stroke="#0369a1" stroke-width="2.5"/>
-          <line x1="370" y1="185" x2="370" y2="162"/><line x1="400" y1="185" x2="400" y2="146"/>
-          <line x1="430" y1="185" x2="430" y2="140"/><line x1="460" y1="185" x2="460" y2="146"/>
-          <line x1="490" y1="185" x2="490" y2="162"/>
-        </g>
-
-        <!-- Right Construction Crane & Blueprint High-Rises -->
-        <g stroke="#0369a1" stroke-width="1.8" opacity="0.85">
-          <!-- Right Tower Crane -->
-          <rect x="1480" y="55" width="14" height="155" fill="#fde047" fill-opacity="0.6" stroke="#b45309"/>
-          <line x1="1420" y1="62" x2="1610" y2="62" stroke="#b45309" stroke-width="4"/>
-          <line x1="1575" y1="62" x2="1575" y2="115" stroke="#e11d48" stroke-width="2"/>
-          <rect x="1555" y="115" width="40" height="22" fill="#facc15" stroke="#b45309"/>
-
-          <!-- Wireframe Twin Towers -->
-          <rect x="1635" y="75" width="68" height="135" fill="#bae6fd" fill-opacity="0.5"/>
-          <line x1="1635" y1="75" x2="1703" y2="210" stroke-dasharray="4 4"/>
-          <line x1="1703" y1="75" x2="1635" y2="210" stroke-dasharray="4 4"/>
-          <rect x="1725" y="105" width="64" height="105" fill="#c7d2fe" fill-opacity="0.55"/>
-          <polygon points="1810,210 1810,130 1855,100 1895,130 1895,210" fill="#93c5fd" fill-opacity="0.5"/>
-          <text x="1642" y="65" fill="#1e40af" font-size="13" font-family="monospace" font-weight="bold">SEC-A01 // 56區</text>
-        </g>
-      </svg>
-    </div>
-
-    <!-- [SCENE 2: 櫻花摩天輪與高鐵夕陽城 (Ferris Wheel, High-Speed Rail & Sunset Sakura)] -->
-    <div id="bg-scene-2" class="absolute inset-0 hidden">
-      <!-- Top Left Colorful Hot Air Balloon Carnival & Sakura Petals -->
-      <svg class="absolute top-16 left-4 w-96 h-64 opacity-85" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Giant Sunset Glow -->
-        <circle cx="85" cy="80" r="56" fill="#fda4af" opacity="0.35"/>
-        <circle cx="85" cy="80" r="38" fill="#fb923c" opacity="0.45"/>
-        <!-- Large Striped Hot Air Balloon 1 -->
-        <g class="balloon-float" transform="translate(55, 25)">
-          <circle cx="32" cy="30" r="28" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
-          <path d="M20 4C12 18 12 42 20 56M44 4C52 18 52 42 44 56M32 2V58" stroke="#fef08a" stroke-width="2.5"/>
-          <rect x="24" y="64" width="16" height="11" rx="2" fill="#d97706"/>
-          <line x1="24" y1="57" x2="26" y2="64" stroke="#78350f" stroke-width="1.5"/>
-          <line x1="40" y1="57" x2="38" y2="64" stroke="#78350f" stroke-width="1.5"/>
-        </g>
-        <!-- Pastel Lavender Balloon 2 -->
-        <g class="cloud-float-1" transform="translate(185, 48)">
-          <circle cx="22" cy="22" r="19" fill="#c084fc" stroke="#7e22ce" stroke-width="1.8"/>
-          <circle cx="22" cy="22" r="10" fill="#fde047"/>
-          <rect x="17" y="45" width="10" height="7" rx="1.5" fill="#9333ea"/>
-        </g>
-        <!-- Floating Sakura Petals -->
-        <circle cx="145" cy="35" r="4.5" fill="#f43f5e" opacity="0.65"/>
-        <circle cx="265" cy="85" r="5.5" fill="#fb7185" opacity="0.7"/>
-        <circle cx="130" cy="115" r="4" fill="#fda4af" opacity="0.8"/>
-      </svg>
-
-      <!-- Bottom Horizon: Spinning Ferris Wheel, Taiwan High-Speed Rail & Sunset Villas -->
-      <svg class="absolute bottom-0 left-0 w-full h-56 opacity-90" viewBox="0 0 1920 240" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Warm Sunset Lavender & Rose Hills -->
-        <path d="M0 185Q320 125 720 175T1480 150T1920 175V240H0V185Z" fill="#fbcfe8" opacity="0.65"/>
-        <path d="M0 200Q480 155 960 192T1920 185V240H0V200Z" fill="#fed7aa" opacity="0.75"/>
-
-        <!-- Left Giant Spinning Ferris Wheel & Amusement Pier -->
-        <g transform="translate(135, 98)">
-          <!-- Support Legs -->
-          <line x1="0" y1="0" x2="-42" y2="112" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
-          <line x1="0" y1="0" x2="42" y2="112" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
-          <!-- Rotating Wheel Group -->
-          <g class="ferris-spin">
-            <circle cx="0" cy="0" r="68" stroke="#ec4899" stroke-width="3.5" fill="none"/>
-            <circle cx="0" cy="0" r="52" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
-            <line x1="-68" y1="0" x2="68" y2="0" stroke="#f43f5e" stroke-width="1.8"/>
-            <line x1="0" y1="-68" x2="0" y2="68" stroke="#f43f5e" stroke-width="1.8"/>
-            <line x1="-48" y1="-48" x2="48" y2="48" stroke="#f43f5e" stroke-width="1.8"/>
-            <line x1="48" y1="-48" x2="-48" y2="48" stroke="#f43f5e" stroke-width="1.8"/>
-            <!-- Colorful Gondola Cabins -->
-            <circle cx="0" cy="-68" r="7.5" fill="#fb7185" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="68" cy="0" r="7.5" fill="#facc15" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="0" cy="68" r="7.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="-68" cy="0" r="7.5" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="48" cy="-48" r="7" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="-48" cy="-48" r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="48" cy="48" r="7" fill="#f472b6" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="-48" cy="48" r="7" fill="#60a5fa" stroke="#ffffff" stroke-width="2"/>
-          </g>
-          <circle cx="0" cy="0" r="10" fill="#fde047" stroke="#be123c" stroke-width="3"/>
-        </g>
-
-        <!-- Japanese Sakura Villa & Warm Lantern Houses (Left-Center) -->
-        <g transform="translate(245, 138)">
-          <rect x="0" y="24" width="66" height="48" rx="3" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
-          <path d="M-10 26Q33 -2 76 26H-10Z" fill="#e11d48" stroke="#9f1239" stroke-width="2"/>
-          <rect x="12" y="36" width="16" height="16" rx="2" fill="#fde047"/>
-          <rect x="38" y="36" width="16" height="16" rx="2" fill="#fde047"/>
-          <!-- Sakura Tree -->
-          <rect x="92" y="42" width="6" height="30" fill="#78350f"/>
-          <circle cx="95" cy="30" r="22" fill="#fda4af" stroke="#f43f5e" stroke-width="1.5"/>
-          <circle cx="82" cy="36" r="14" fill="#fbcfe8"/>
-        </g>
-
-        <!-- Right Side: Taiwan High-Speed Rail Viaduct & Sunset Coastal Villas -->
-        <g transform="translate(1420, 125)">
-          <!-- Viaduct Bridge Pillars -->
-          <line x1="0" y1="42" x2="480" y2="42" stroke="#f97316" stroke-width="5"/>
-          <rect x="45" y="42" width="12" height="45" fill="#fdba74"/>
-          <rect x="165" y="42" width="12" height="45" fill="#fdba74"/>
-          <rect x="285" y="42" width="12" height="45" fill="#fdba74"/>
-          <rect x="405" y="42" width="12" height="45" fill="#fdba74"/>
-          <!-- Bullet Train (THSR 700T Inspired) -->
-          <path d="M55 16H275C298 16 315 28 322 38H55V16Z" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-          <line x1="55" y1="30" x2="312" y2="30" stroke="#f97316" stroke-width="4"/>
-          <rect x="75" y="20" width="18" height="6" rx="2" fill="#38bdf8"/>
-          <rect x="105" y="20" width="18" height="6" rx="2" fill="#38bdf8"/>
-          <rect x="135" y="20" width="18" height="6" rx="2" fill="#38bdf8"/>
-          <rect x="165" y="20" width="18" height="6" rx="2" fill="#38bdf8"/>
-          <rect x="195" y="20" width="18" height="6" rx="2" fill="#38bdf8"/>
-          <rect x="225" y="20" width="18" height="6" rx="2" fill="#38bdf8"/>
-        </g>
-        <rect x="0" y="210" width="1920" height="30" fill="#fecdd3" opacity="0.75"/>
-      </svg>
-    </div>
-  </div>
-
-  <!-- Top Navigation & Multi-Tab Bar (3套可切換卡通主題表頭) -->
-  <header class="sticky top-0 z-40 cartoon-header-banner relative overflow-hidden">
-    <!-- [HEADER SCENE 0: 溫馨小鎮插畫 (預設完整保留)] -->
-    <svg id="header-scene-0" class="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 1600 145" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Soft Rainbow Arc in Center-Right Sky -->
-      <path d="M920 145C920 65 1040 15 1175 15C1310 15 1430 65 1430 145" stroke="#fda4af" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
-      <path d="M932 145C932 72 1045 27 1175 27C1305 27 1418 72 1418 145" stroke="#fde047" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
-      <path d="M944 145C944 79 1050 39 1175 39C1300 39 1406 79 1406 145" stroke="#6ee7b7" stroke-width="6" stroke-linecap="round" opacity="0.38"/>
-      <path d="M956 145C956 86 1055 51 1175 51C1295 51 1394 86 1394 145" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
-
-      <!-- Cute Smiling Cartoon Sun -->
-      <g transform="translate(835, 26)" opacity="0.85">
-        <circle cx="0" cy="0" r="24" fill="#facc15" stroke="#f59e0b" stroke-width="2.5"/>
-        <path d="M0 -32V-28M0 28V32M-32 0H-28M28 0H32M-22 -22L-19 -19M19 19L22 22M22 -22L19 -19M-19 19L-22 22" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="-7" cy="-3" r="2.2" fill="#78350f"/>
-        <circle cx="7" cy="-3" r="2.2" fill="#78350f"/>
-        <circle cx="-11" cy="2" r="3" fill="#fb7185" opacity="0.6"/>
-        <circle cx="11" cy="2" r="3" fill="#fb7185" opacity="0.6"/>
-        <path d="M-6 4Q0 9 6 4" stroke="#78350f" stroke-width="2" stroke-linecap="round" fill="none"/>
-      </g>
-
-      <!-- Cartoon Rolling Green Mountains & Pastures -->
-      <path d="M0 118Q190 62 410 105T860 92T1310 102T1600 84V145H0V118Z" fill="#a7f3d0" opacity="0.58"/>
-      <path d="M0 128Q280 86 610 118T1190 104T1600 116V145H0V128Z" fill="#6ee7b7" opacity="0.55"/>
-
-      <!-- Puffy Cartoon Clouds -->
-      <g opacity="0.82">
-        <path d="M475 34C475 26 482 20 490 20C496 20 502 24 504 30C506 29 508 28 511 28C517 28 522 33 522 39C522 45 517 50 511 50H472C466 50 461 45 461 39C461 34 465 30 470 29C472 31 473 34 475 34Z" fill="#ffffff"/>
-        <path d="M1230 28C1230 20 1237 14 1245 14C1251 14 1257 18 1259 24C1261 23 1263 22 1266 22C1272 22 1277 27 1277 33C1277 39 1272 44 1266 44H1227C1221 44 1216 39 1216 33C1216 28 1220 24 1225 23Z" fill="#ffffff"/>
-      </g>
-
-      <!-- Cartoon Colorful Mini Houses Village Across Header -->
-      <g opacity="0.72">
-        <g transform="translate(555, 58)">
-          <rect x="6" y="20" width="34" height="28" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-          <path d="M0 22L23 2L46 22H0Z" fill="#fb7185" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="13" y="27" width="8" height="8" rx="1.5" fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
-          <rect x="25" y="29" width="8" height="19" rx="1.5" fill="#38bdf8"/>
-          <circle cx="54" cy="34" r="9" fill="#34d399" stroke="#059669" stroke-width="1.5"/>
-          <rect x="52.5" y="41" width="3" height="8" fill="#78350f"/>
-        </g>
-        <g transform="translate(690, 50)">
-          <rect x="6" y="18" width="38" height="36" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
-          <path d="M0 20L25 0L50 20H0Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="12" y="25" width="9" height="8" rx="1.5" fill="#fde047"/>
-          <rect x="27" y="25" width="9" height="8" rx="1.5" fill="#fde047"/>
-          <rect x="12" y="37" width="9" height="8" rx="1.5" fill="#bae6fd"/>
-          <rect x="27" y="37" width="9" height="17" rx="1.5" fill="#f43f5e"/>
-        </g>
-        <g transform="translate(975, 48)">
-          <rect x="8" y="22" width="40" height="32" rx="3" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-          <path d="M2 24L28 3L54 24H2Z" fill="#facc15" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="38" y="6" width="7" height="12" fill="#f97316"/>
-          <circle cx="42" cy="-1" r="3.5" fill="#ffffff" opacity="0.85"/>
-          <circle cx="46" cy="-7" r="5" fill="#ffffff" opacity="0.75"/>
-          <rect x="15" y="29" width="10" height="10" rx="2" fill="#38bdf8"/>
-          <rect x="30" y="29" width="10" height="10" rx="2" fill="#38bdf8"/>
-          <rect x="62" y="10" width="36" height="44" rx="4" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
-          <path d="M57 12L80 -4L103 12H57Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="69" y="18" width="8" height="8" rx="1.5" fill="#fde047"/>
-          <rect x="83" y="18" width="8" height="8" rx="1.5" fill="#fde047"/>
-          <rect x="69" y="30" width="8" height="8" rx="1.5" fill="#ddd6fe"/>
-          <rect x="83" y="30" width="8" height="8" rx="1.5" fill="#fde047"/>
-          <rect x="110" y="24" width="34" height="30" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-          <path d="M104 26L127 7L150 26H104Z" fill="#34d399" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="120" y="32" width="14" height="10" rx="2" fill="#fde047"/>
-        </g>
-      </g>
-    </svg>
-
-    <!-- [HEADER SCENE 1: 建築工程與吊車藍圖橫幅 (Tower Cranes & Blueprint City)] -->
-    <svg id="header-scene-1" class="absolute inset-0 w-full h-full pointer-events-none select-none hidden" viewBox="0 0 1600 145" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Blueprint Protractor & Compass Arcs -->
-      <circle cx="820" cy="145" r="120" stroke="#0284c7" stroke-width="2" stroke-dasharray="8 4" opacity="0.55"/>
-      <circle cx="820" cy="145" r="85" stroke="#1d4ed8" stroke-width="1.5" opacity="0.45"/>
-      <line x1="700" y1="145" x2="940" y2="145" stroke="#0369a1" stroke-width="2"/>
-      <!-- Yellow Tower Crane in Header Center-Right -->
-      <g transform="translate(940, 8)" opacity="0.9">
-        <rect x="52" y="14" width="14" height="125" fill="#fde047" stroke="#b45309" stroke-width="2"/>
-        <path d="M52 25L66 40M66 25L52 40M52 55L66 70M66 55L52 70M52 85L66 100" stroke="#b45309" stroke-width="1.5"/>
-        <rect x="0" y="12" width="210" height="9" fill="#facc15" stroke="#b45309" stroke-width="2"/>
-        <line x1="165" y1="21" x2="165" y2="58" stroke="#be123c" stroke-width="2" stroke-dasharray="3 2"/>
-        <!-- Suspended Blueprint House Module -->
-        <rect x="138" y="58" width="54" height="32" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-        <path d="M132 58L165 38L198 58H132Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-      </g>
-      <!-- Isometric Wireframe Towers & Set Square Ruler (Center-Left) -->
-      <g transform="translate(540, 18)" stroke="#0369a1" stroke-width="2" opacity="0.75">
-        <polygon points="0,120 0,30 45,8 45,120" fill="#e0f2fe" fill-opacity="0.7"/>
-        <polygon points="45,120 45,8 85,30 85,120" fill="#bae6fd" fill-opacity="0.7"/>
-        <line x1="0" y1="55" x2="45" y2="33"/><line x1="45" y1="33" x2="85" y2="55"/>
-        <line x1="0" y1="85" x2="45" y2="63"/><line x1="45" y1="63" x2="85" y2="85"/>
-        <!-- Architect Triangle Ruler -->
-        <polygon points="115,115 115,35 195,115" fill="#fde047" fill-opacity="0.65" stroke="#ca8a04" stroke-width="2"/>
-        <polygon points="130,102 130,65 167,102" fill="#bae6fd" stroke="#ca8a04" stroke-width="1.5"/>
-      </g>
-    </svg>
-
-    <!-- [HEADER SCENE 2: 櫻花摩天輪與高鐵夕陽橫幅 (Ferris Wheel, THSR Train & Sunset Sakura)] -->
-    <svg id="header-scene-2" class="absolute inset-0 w-full h-full pointer-events-none select-none hidden" viewBox="0 0 1600 145" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Glowing Sunset & Evening Clouds -->
-      <circle cx="820" cy="48" r="38" fill="#fb7185" opacity="0.55"/>
-      <circle cx="820" cy="48" r="26" fill="#facc15" opacity="0.8"/>
-      <path d="M0 120Q260 75 560 112T1180 96T1600 110V145H0V120Z" fill="#fbcfe8" opacity="0.65"/>
-
-      <!-- Spinning Colorful Ferris Wheel in Header (Center-Left) -->
-      <g transform="translate(615, 68)" opacity="0.9">
-        <line x1="0" y1="0" x2="-28" y2="75" stroke="#be123c" stroke-width="3.5"/>
-        <line x1="0" y1="0" x2="28" y2="75" stroke="#be123c" stroke-width="3.5"/>
-        <g class="ferris-spin">
-          <circle cx="0" cy="0" r="46" stroke="#e11d48" stroke-width="3" fill="none"/>
-          <circle cx="0" cy="0" r="34" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
-          <line x1="-46" y1="0" x2="46" y2="0" stroke="#fb7185" stroke-width="1.5"/>
-          <line x1="0" y1="-46" x2="0" y2="46" stroke="#fb7185" stroke-width="1.5"/>
-          <line x1="-32" y1="-32" x2="32" y2="32" stroke="#fb7185" stroke-width="1.5"/>
-          <line x1="32" y1="-32" x2="-32" y2="32" stroke="#fb7185" stroke-width="1.5"/>
-          <circle cx="0" cy="-46" r="5.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
-          <circle cx="46" cy="0" r="5.5" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
-          <circle cx="0" cy="46" r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
-          <circle cx="-46" cy="0" r="5.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5"/>
-        </g>
-        <circle cx="0" cy="0" r="7" fill="#fde047" stroke="#be123c" stroke-width="2"/>
-      </g>
-
-      <!-- Taiwan High-Speed Rail Bullet Train & Sakura Houses (Center-Right) -->
-      <g transform="translate(930, 56)" opacity="0.88">
-        <!-- High-Speed Train -->
-        <path d="M0 36H195C212 36 226 45 232 54H0V36Z" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-        <line x1="0" y1="47" x2="224" y2="47" stroke="#f97316" stroke-width="3.5"/>
-        <rect x="18" y="39" width="14" height="5" rx="1.5" fill="#38bdf8"/>
-        <rect x="42" y="39" width="14" height="5" rx="1.5" fill="#38bdf8"/>
-        <rect x="66" y="39" width="14" height="5" rx="1.5" fill="#38bdf8"/>
-        <rect x="90" y="39" width="14" height="5" rx="1.5" fill="#38bdf8"/>
-        <rect x="114" y="39" width="14" height="5" rx="1.5" fill="#38bdf8"/>
-        <rect x="138" y="39" width="14" height="5" rx="1.5" fill="#38bdf8"/>
-        <line x1="-20" y1="56" x2="260" y2="56" stroke="#e11d48" stroke-width="3"/>
-        <!-- Sakura Petals -->
-        <circle cx="45" cy="12" r="4" fill="#fb7185"/>
-        <circle cx="125" cy="6" r="5" fill="#f43f5e"/>
-        <circle cx="185" cy="18" r="4.5" fill="#fda4af"/>
-      </g>
-    </svg>
-
-    <!-- Top Multi-Color Candy Accent Strip -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-sky-500 via-amber-400 to-rose-500 relative z-10"></div>
-
-    <div class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 pt-3 pb-3 space-y-3">
+  <!-- Compact Professional Soft Sky-Blue Header -->
+  <header class="border-b border-sky-200 bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="h-1 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600"></div>
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3.5 bg-white/65 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/90 shadow-sm">
-          <!-- Cute Cartoon House + Radar Emblem -->
-          <div class="relative w-13 h-13 p-2.5 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-sky-600/30 border-2 border-amber-300">
-            <span class="absolute inset-0 rounded-2xl border-2 border-sky-400 radar-ring pointer-events-none"></span>
-            <svg class="w-8 h-8 text-white drop-shadow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 10.5L12 3L21 10.5" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M5.5 9.5V19.5C5.5 20.0523 5.94772 20.5 6.5 20.5H17.5C18.0523 20.5 18.5 20.0523 18.5 19.5V9.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-              <rect x="9.5" y="13" width="5" height="4.5" rx="1" fill="#fde047" stroke="#fef08a" stroke-width="0.8"/>
-              <circle cx="18.5" cy="5.5" r="2.4" fill="#34d399"/>
-            </svg>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center shadow-sm font-black text-white text-base shrink-0">
+            TW
           </div>
           <div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <h1 class="text-xl sm:text-2xl lg:text-[26px] font-black tracking-tight text-slate-900 drop-shadow-sm">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
                 台灣房市空屋率、家戶結構與房價矛盾分析戰情室
               </h1>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-200 via-yellow-100 to-rose-200 text-slate-900 border border-amber-400 shadow-sm">
-                <span>🏡</span> 彩繪小鎮戰情版
+              <span class="text-sm font-bold text-sky-800 bg-sky-100/90 px-2.5 py-0.5 rounded-md border border-sky-200">
+                2016–2025 ｜ 56 核心行政區
               </span>
             </div>
-            <p class="text-xs sm:text-[13px] font-semibold text-slate-700 mt-0.5">
-              資料來源：內政部不動產資訊平台、內政部戶政司、政府資料開放平台 (data.gov.tw) ｜ 本機 SQLite 零成本架構 ($0 TWD)
+            <p class="text-sm text-slate-600 mt-0.5">
+              資料來源：內政部不動產資訊平台、內政部戶政司、政府資料開放平台 (data.gov.tw)
             </p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <!-- Cute Background Theme Switcher -->
-          <button id="btn-bg-theme" onclick="cycleWarRoomBgTheme()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100 hover:from-amber-200 hover:to-sky-200 border-2 border-amber-300 text-slate-900 font-extrabold shadow-sm transition flex items-center gap-1.5" title="點擊切換戰情室背景插畫氛圍">
-            <span id="bg-theme-icon" class="text-base">🏘️</span>
-            <span id="bg-theme-label">背景：溫馨小鎮插畫</span>
-          </button>
-          <div class="px-3.5 py-2 rounded-xl bg-emerald-50/95 border-2 border-emerald-300 flex items-center gap-2 shadow-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-slate-800 font-bold">Memory Guard: <strong class="text-emerald-800">&lt; 45 MB / 512 MB</strong></span>
-          </div>
-          <div class="px-3.5 py-2 rounded-xl bg-sky-100/95 border-2 border-sky-300 hidden xl:flex items-center gap-2 shadow-sm">
-            <span class="text-slate-700 font-bold">分析區間：</span>
-            <strong class="text-sky-900 font-black">2016 – 2025 (10年時序 / 56核心行政區)</strong>
-          </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>本機零成本 ($0) · RAM &lt; 45 MB</span>
         </div>
       </div>
 
-      <!-- Navigation Tabs Bar (單行不折行、緊湊適中高度版本) -->
-      <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 border-t border-sky-300/60" aria-label="War Room Tabs">
-        <button id="tab-btn-0" onclick="switchWarRoomTab(0)" class="tab-btn-active w-full justify-center px-3 py-2 rounded-xl text-sm sm:text-base lg:text-[17px] xl:text-[18px] font-black tracking-normal whitespace-nowrap border-2 transition flex items-center gap-2">
-          <span class="text-lg sm:text-xl">📊</span>
-          <span>分頁 0：綜合戰情室</span>
+      <!-- Navigation Tabs Bar (單列精簡功能導覽) -->
+      <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-sky-100" aria-label="War Room Tabs">
+        <button id="tab-btn-0" onclick="switchWarRoomTab(0)" class="tab-btn-active w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+          <span>📊</span>
+          <span>綜合戰情室</span>
         </button>
-        <button id="tab-btn-1" onclick="switchWarRoomTab(1)" class="tab-btn-inactive w-full justify-center px-3 py-2 rounded-xl text-sm sm:text-base lg:text-[17px] xl:text-[18px] font-black tracking-normal whitespace-nowrap border-2 transition flex items-center gap-2">
-          <span class="text-lg sm:text-xl">📖</span>
-          <span>分頁 1：一分鐘看懂人口與戶數真相</span>
+        <button id="tab-btn-1" onclick="switchWarRoomTab(1)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+          <span>📖</span>
+          <span>一分鐘看懂人口與戶數真相</span>
         </button>
-        <button id="tab-btn-2" onclick="switchWarRoomTab(2)" class="tab-btn-inactive w-full justify-center px-3 py-2 rounded-xl text-sm sm:text-base lg:text-[17px] xl:text-[18px] font-black tracking-normal whitespace-nowrap border-2 transition flex items-center gap-2">
-          <span class="text-lg sm:text-xl">🗺️</span>
-          <span>分頁 2：3D 台灣地圖沙盤推演</span>
+        <button id="tab-btn-2" onclick="switchWarRoomTab(2)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+          <span>🗺️</span>
+          <span>3D 台灣地圖沙盤推演</span>
         </button>
-        <button id="tab-btn-3" onclick="switchWarRoomTab(3)" class="tab-btn-inactive w-full justify-center px-3 py-2 rounded-xl text-sm sm:text-base lg:text-[17px] xl:text-[18px] font-black tracking-normal whitespace-nowrap border-2 transition flex items-center gap-2">
-          <span class="text-lg sm:text-xl">🩺</span>
-          <span>分頁 3：你的行政區會跌嗎？</span>
+        <button id="tab-btn-3" onclick="switchWarRoomTab(3)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+          <span>🩺</span>
+          <span>你的行政區會跌嗎？</span>
         </button>
       </nav>
     </div>
@@ -723,94 +150,82 @@
       <!-- Section 1: Three Core Structural Paradoxes KPI Cards -->
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <!-- Paradox 1: Demographic Illusion -->
-        <div onclick="activateNarrativeMode('paradox1')" class="soft-card warroom-hud-card card-hover-sky rounded-2xl p-5 cursor-pointer transition relative overflow-hidden group border-t-4 border-t-sky-500">
-          <!-- Cute Watermark House SVG -->
-          <svg class="absolute -bottom-3 -right-3 w-28 h-28 text-sky-500/10 pointer-events-none group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M32 8L6 30H14V54H50V30H58L32 8ZM28 46H20V36H28V46ZM44 46H36V36H44V46Z"/>
-          </svg>
+        <div onclick="activateNarrativeMode('paradox1')" class="soft-card card-hover-sky rounded-2xl p-5 cursor-pointer transition relative overflow-hidden group border-t-4 border-t-sky-500">
           <div class="flex items-center justify-between mb-2.5 relative z-10">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-[15px] font-bold bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1.5">
               <span>👨‍👩‍👧➔🏠</span> 結構矛盾一：人口假象 (Demographic Illusion)
             </span>
-            <span class="text-xs font-semibold text-sky-700 group-hover:translate-x-1 transition">點擊解讀機制 →</span>
+            <span class="text-[15px] font-semibold text-sky-700 group-hover:translate-x-1 transition">點擊解讀機制 →</span>
           </div>
           <div class="grid grid-cols-3 gap-2 my-3.5 p-3 rounded-xl bg-sky-50/90 border border-sky-100 relative z-10">
             <div>
-              <div class="text-xs text-slate-600 font-medium">全國總人口 (較高峰)</div>
-              <div class="text-xl font-extrabold text-rose-600 mt-0.5">2,336萬 <span class="text-xs font-semibold">(-24萬)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">全國總人口 (較高峰)</div>
+              <div class="text-2xl font-extrabold text-rose-600 mt-0.5">2,336萬 <span class="text-[15px] font-semibold">(-24萬)</span></div>
             </div>
             <div>
-              <div class="text-xs text-slate-600 font-medium">全國總戶數 (逆勢創高)</div>
-              <div class="text-xl font-extrabold text-sky-700 mt-0.5">944.8萬 <span class="text-xs font-semibold">(+10.3%)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">全國總戶數 (逆勢創高)</div>
+              <div class="text-2xl font-extrabold text-sky-700 mt-0.5">944.8萬 <span class="text-[15px] font-semibold">(+10.3%)</span></div>
             </div>
             <div>
-              <div class="text-xs text-slate-600 font-medium">平均每戶人口數</div>
-              <div class="text-xl font-extrabold text-amber-700 mt-0.5">2.47人 <span class="text-xs font-semibold">(跌破2.5)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">平均每戶人口數</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-0.5">2.47人 <span class="text-[15px] font-semibold">(跌破2.5)</span></div>
             </div>
           </div>
-          <p class="text-[13px] text-slate-700 leading-relaxed relative z-10">
+          <p class="text-base text-slate-700 leading-relaxed relative z-10">
             <strong class="text-slate-900">因果機制：</strong>總人口自 2020 起生不如死，但因不婚、少子、高齡獨居與節稅分戶，1~2人小家戶占比飆升至 <strong class="text-sky-800 underline decoration-sky-400">58.9%</strong>，「家戶碎裂化」創造出源源不絕的小坪數名目剛需。
           </p>
         </div>
 
         <!-- Paradox 2: Bipolar Vacancy Distribution -->
-        <div onclick="activateNarrativeMode('paradox2')" class="soft-card warroom-hud-card card-hover-amber rounded-2xl p-5 cursor-pointer transition relative overflow-hidden group border-t-4 border-t-amber-500">
-          <!-- Cute Watermark Apartment SVG -->
-          <svg class="absolute -bottom-3 -right-2 w-28 h-28 text-amber-500/10 pointer-events-none group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M12 10H38V54H12V10ZM42 24H54V54H42V24ZM18 18H24V24H18V18ZM28 18H34V24H28V18ZM18 28H24V34H18V28ZM28 28H34V34H28V28Z"/>
-          </svg>
+        <div onclick="activateNarrativeMode('paradox2')" class="soft-card card-hover-amber rounded-2xl p-5 cursor-pointer transition relative overflow-hidden group border-t-4 border-t-amber-500">
           <div class="flex items-center justify-between mb-2.5 relative z-10">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-[15px] font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1.5">
               <span>🏙️⚡</span> 結構矛盾二：空屋區域兩極化 (Bipolar Vacancy)
             </span>
-            <span class="text-xs font-semibold text-amber-800 group-hover:translate-x-1 transition">點擊解讀機制 →</span>
+            <span class="text-[15px] font-semibold text-amber-800 group-hover:translate-x-1 transition">點擊解讀機制 →</span>
           </div>
           <div class="grid grid-cols-3 gap-2 my-3.5 p-3 rounded-xl bg-amber-50/80 border border-amber-100 relative z-10">
             <div>
-              <div class="text-xs text-slate-600 font-medium">全國低度用電空屋率</div>
-              <div class="text-xl font-extrabold text-amber-700 mt-0.5">9.44% <span class="text-xs font-semibold">(~86萬宅)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">全國低度用電空屋率</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-0.5">9.44% <span class="text-[15px] font-semibold">(~86萬宅)</span></div>
             </div>
             <div>
-              <div class="text-xs text-slate-600 font-medium">建商待售新成屋</div>
-              <div class="text-xl font-extrabold text-rose-600 mt-0.5">10.89萬宅 <span class="text-xs font-semibold">(創高)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">建商待售新成屋</div>
+              <div class="text-2xl font-extrabold text-rose-600 mt-0.5">10.89萬宅 <span class="text-[15px] font-semibold">(創高)</span></div>
             </div>
             <div>
-              <div class="text-xs text-slate-600 font-medium">蛋黃 vs 外圍重劃空屋</div>
-              <div class="text-xl font-extrabold text-emerald-700 mt-0.5">6.2% <span class="text-xs text-slate-500">vs</span> <span class="text-rose-600">16.5%</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">蛋黃 vs 外圍重劃空屋</div>
+              <div class="text-2xl font-extrabold text-emerald-700 mt-0.5">6.2% <span class="text-[15px] text-slate-500">vs</span> <span class="text-rose-600">16.5%</span></div>
             </div>
           </div>
-          <p class="text-[13px] text-slate-700 leading-relaxed relative z-10">
+          <p class="text-base text-slate-700 leading-relaxed relative z-10">
             <strong class="text-slate-900">因果機制：</strong>空屋並非均勻分布！竹科/南科與雙北蛋黃區空屋率僅 6%~7%（實質自住剛需）；但外圍重劃區（青埔/A7/北屯/淡水/橋頭）新成屋餘屋暴增，偏鄉與渡假區空屋率更逾 20%。
           </p>
         </div>
 
         <!-- Paradox 3: Price Rigidity & Capital Lock-in -->
-        <div onclick="activateNarrativeMode('paradox3')" class="soft-card warroom-hud-card card-hover-rose rounded-2xl p-5 cursor-pointer transition relative overflow-hidden group border-t-4 border-t-rose-500">
-          <!-- Cute Watermark Lock + House SVG -->
-          <svg class="absolute -bottom-3 -right-3 w-28 h-28 text-rose-500/10 pointer-events-none group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M32 6L8 26H16V52H48V26H56L32 6ZM38 38V44H26V38C26 34.6863 28.6863 32 32 32C35.3137 32 38 34.6863 38 38Z"/>
-          </svg>
+        <div onclick="activateNarrativeMode('paradox3')" class="soft-card card-hover-rose rounded-2xl p-5 cursor-pointer transition relative overflow-hidden group border-t-4 border-t-rose-500">
           <div class="flex items-center justify-between mb-2.5 relative z-10">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300 flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-[15px] font-bold bg-rose-100 text-rose-900 border border-rose-300 flex items-center gap-1.5">
               <span>🏡🔒</span> 結構矛盾三：價格剛性與籌碼鎖死 (Capital Lock-in)
             </span>
-            <span class="text-xs font-semibold text-rose-700 group-hover:translate-x-1 transition">點擊解讀機制 →</span>
+            <span class="text-[15px] font-semibold text-rose-700 group-hover:translate-x-1 transition">點擊解讀機制 →</span>
           </div>
           <div class="grid grid-cols-3 gap-2 my-3.5 p-3 rounded-xl bg-rose-50/80 border border-rose-100 relative z-10">
             <div>
-              <div class="text-xs text-slate-600 font-medium">全國住宅價格指數</div>
-              <div class="text-xl font-extrabold text-rose-600 mt-0.5">148.6 <span class="text-xs font-semibold">(+48.6%)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">全國住宅價格指數</div>
+              <div class="text-2xl font-extrabold text-rose-600 mt-0.5">148.6 <span class="text-[15px] font-semibold">(+48.6%)</span></div>
             </div>
             <div>
-              <div class="text-xs text-slate-600 font-medium">實質持有稅率</div>
-              <div class="text-xl font-extrabold text-emerald-700 mt-0.5">&lt; 0.15% <span class="text-xs font-semibold">(極低)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">實質持有稅率</div>
+              <div class="text-2xl font-extrabold text-emerald-700 mt-0.5">&lt; 0.15% <span class="text-[15px] font-semibold">(極低)</span></div>
             </div>
             <div>
-              <div class="text-xs text-slate-600 font-medium">房地合一重稅閉鎖期</div>
-              <div class="text-xl font-extrabold text-amber-700 mt-0.5">5年 <span class="text-xs font-semibold">(35%~45%)</span></div>
+              <div class="text-[15px] text-slate-600 font-medium">房地合一重稅閉鎖期</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-0.5">5年 <span class="text-[15px] font-semibold">(35%~45%)</span></div>
             </div>
           </div>
-          <p class="text-[13px] text-slate-700 leading-relaxed relative z-10">
+          <p class="text-base text-slate-700 leading-relaxed relative z-10">
             <strong class="text-slate-900">因果機制：</strong>台灣房屋稅基遠低於市價，加上房地合一稅 2.0 對 5 年內轉售課徵 35%~45% 重稅，導致屋主與多屋族<strong class="text-rose-700">「寧空不租、寧空不降」</strong>，形成高空置與高房價並存的籌碼鎖死現象。
           </p>
         </div>
@@ -820,31 +235,31 @@
       <section class="soft-panel-blue rounded-2xl px-5 py-4 border-l-4 border-l-sky-600 shadow-sm" id="executive-insight-panel">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-sky-200">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="px-3 py-1 rounded-lg bg-sky-700 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-sm">
+            <span class="px-3 py-1 rounded-lg bg-sky-700 text-white font-extrabold text-[15px] sm:text-base tracking-wider uppercase shadow-sm">
               Executive Insights Panel ｜ 動態決策敘事解讀引擎
             </span>
-            <h2 id="insight-title" class="text-lg sm:text-xl lg:text-[22px] font-black text-slate-900">
+            <h2 id="insight-title" class="text-xl sm:text-2xl lg:text-[22px] font-black text-slate-900">
               全台房市總體診斷：為什麼「人口負成長」與「空屋逾85萬宅」壓不垮房價？
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="activateNarrativeMode('overview')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white hover:bg-sky-50 text-slate-800 border border-sky-300 shadow-sm transition">
+            <button onclick="activateNarrativeMode('overview')" class="px-3 py-1.5 rounded-lg text-[15px] sm:text-base font-bold bg-white hover:bg-sky-50 text-slate-800 border border-sky-300 shadow-sm transition">
               全市場總覽
             </button>
-            <button onclick="filterQuadrant('Q1_投機囤積高壓區')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 transition">
+            <button onclick="filterQuadrant('Q1_投機囤積高壓區')" class="px-3 py-1.5 rounded-lg text-[15px] sm:text-base font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 transition">
               Q1 投機囤積高壓區
             </button>
-            <button onclick="filterQuadrant('Q4_人口紅利真剛需區')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 transition">
+            <button onclick="filterQuadrant('Q4_人口紅利真剛需區')" class="px-3 py-1.5 rounded-lg text-[15px] sm:text-base font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 transition">
               Q4 人口紅利真剛需區
             </button>
-            <button onclick="filterQuadrant('Q3_成熟蛋黃穩健區')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 transition">
+            <button onclick="filterQuadrant('Q3_成熟蛋黃穩健區')" class="px-3 py-1.5 rounded-lg text-[15px] sm:text-base font-bold bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 transition">
               Q3 成熟蛋黃穩健區
             </button>
-            <button onclick="filterQuadrant('Q2_結構閒置與老化區')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+            <button onclick="filterQuadrant('Q2_結構閒置與老化區')" class="px-3 py-1.5 rounded-lg text-[15px] sm:text-base font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
               Q2 結構閒置與老化區
             </button>
-            <button onclick="filterQuadrant('ALL')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition">
+            <button onclick="filterQuadrant('ALL')" class="px-3 py-1.5 rounded-lg text-[15px] sm:text-base font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition">
               重置篩選
             </button>
           </div>
@@ -852,34 +267,34 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-3 items-center">
           <div class="lg:col-span-8 space-y-1.5">
-            <div class="text-sm sm:text-base font-extrabold text-sky-800 uppercase tracking-wider" id="insight-subtitle">
+            <div class="text-base sm:text-lg font-extrabold text-sky-800 uppercase tracking-wider" id="insight-subtitle">
               核心因果推論 (Causal Mechanism & Market Contradiction)
             </div>
-            <p id="insight-body" class="text-base sm:text-lg lg:text-[19px] font-semibold text-slate-800 leading-[1.68]">
+            <p id="insight-body" class="text-lg sm:text-xl lg:text-[19px] font-semibold text-slate-800 leading-[1.68]">
               綜合三大維度數據，台灣房市並非單一供需市場，而是由<strong class="text-sky-800">「家戶碎裂化創造的小宅名目剛需」</strong>支撐底部，加上<strong class="text-amber-800">「低持有稅與房地合一閉鎖期」</strong>鎖住成屋籌碼。但風險正高度集中於<strong class="text-rose-700">第一象限（高戶數成長、高空屋率、高待售新成屋）</strong>的外圍重劃區。點擊四象限散佈圖任一氣泡可查看單一行政區深度診斷。
             </p>
           </div>
           <div class="lg:col-span-4 bg-white/95 rounded-xl p-3.5 border border-sky-200 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs sm:text-sm font-bold text-slate-600">當前鎖定分析標的</span>
-              <span id="insight-badge" class="px-2.5 py-0.5 rounded-md text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-800 border border-sky-200">全國 56 核心行政區</span>
+              <span class="text-[15px] sm:text-base font-bold text-slate-600">當前鎖定分析標的</span>
+              <span id="insight-badge" class="px-2.5 py-0.5 rounded-md text-[15px] sm:text-base font-extrabold bg-sky-100 text-sky-800 border border-sky-200">全國 56 核心行政區</span>
             </div>
-            <div id="insight-metrics" class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+            <div id="insight-metrics" class="grid grid-cols-2 gap-2 text-[15px] sm:text-base">
               <div class="p-2.5 rounded-lg bg-sky-50/80 border border-sky-100">
                 <span class="text-slate-600 block font-semibold">近5年戶數CAGR</span>
-                <strong class="text-sky-900 text-base font-black" id="metric-cagr">+1.32% / 年</strong>
+                <strong class="text-sky-900 text-lg font-black" id="metric-cagr">+1.32% / 年</strong>
               </div>
               <div class="p-2.5 rounded-lg bg-amber-50/80 border border-amber-100">
                 <span class="text-slate-600 block font-semibold">低度用電空屋率</span>
-                <strong class="text-amber-800 text-base font-black" id="metric-vac">9.44%</strong>
+                <strong class="text-amber-800 text-lg font-black" id="metric-vac">9.44%</strong>
               </div>
               <div class="p-2.5 rounded-lg bg-rose-50/80 border border-rose-100">
                 <span class="text-slate-600 block font-semibold">待售新成屋存量</span>
-                <strong class="text-rose-700 text-base font-black" id="metric-unsold">108,900 宅</strong>
+                <strong class="text-rose-700 text-lg font-black" id="metric-unsold">108,900 宅</strong>
               </div>
               <div class="p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-100">
                 <span class="text-slate-600 block font-semibold">近5年房價漲幅</span>
-                <strong class="text-emerald-800 text-base font-black" id="metric-price">+36.5%</strong>
+                <strong class="text-emerald-800 text-lg font-black" id="metric-price">+36.5%</strong>
               </div>
             </div>
           </div>
@@ -889,19 +304,19 @@
       <!-- Section 3: Main Visual Grid (Quadrant Scatter Plot + Scissors Trend Chart) -->
       <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <!-- Chart 1: Supply-Demand 4-Quadrant Matrix (7 cols) -->
-        <div class="xl:col-span-7 soft-card warroom-hud-card rounded-2xl p-5 flex flex-col">
+        <div class="xl:col-span-7 soft-card rounded-2xl p-5 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-sky-600"></span>
                 視角一：供需壓力四象限散佈圖 (Quadrant Analysis)
               </h3>
-              <p class="text-xs text-slate-600 mt-0.5">
+              <p class="text-[15px] text-slate-600 mt-0.5">
                 X軸：近5年戶數年複合成長率 (剛需動能) ｜ Y軸：低度用電空屋率 (潛在賣壓) ｜ 氣泡大小：待售新成屋宅數
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <select id="quadrant-county-select" onchange="onCountyFilterChange(this.value)" class="bg-sky-50 border border-sky-300 text-xs font-semibold text-slate-800 rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-600">
+              <select id="quadrant-county-select" onchange="onCountyFilterChange(this.value)" class="bg-sky-50 border border-sky-300 text-[15px] font-semibold text-slate-800 rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-600">
                 <option value="ALL">全部縣市 (56行政區)</option>
               </select>
             </div>
@@ -910,40 +325,40 @@
           <div id="chart-quadrant" class="w-full h-[460px] bg-sky-50/40 rounded-xl border border-sky-100 p-2"></div>
 
           <!-- Quadrant Legend Guide -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3.5 pt-3 border-t border-sky-100 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3.5 pt-3 border-t border-sky-100 text-[15px]">
             <div onclick="filterQuadrant('Q1_投機囤積高壓區')" class="p-2.5 rounded-xl bg-rose-50/90 border border-rose-200 cursor-pointer hover:bg-rose-100/80 transition">
               <div class="font-extrabold text-rose-700">第一象限 (右上)：投機高壓區</div>
-              <div class="text-slate-600 text-[11px] mt-0.5">高戶數成長 + 高空屋/高餘屋 (如北屯、青埔中壢、龜山A7、淡水)</div>
+              <div class="text-slate-600 text-sm mt-0.5">高戶數成長 + 高空屋/高餘屋 (如北屯、青埔中壢、龜山A7、淡水)</div>
             </div>
             <div onclick="filterQuadrant('Q2_結構閒置與老化區')" class="p-2.5 rounded-xl bg-amber-50/90 border border-amber-200 cursor-pointer hover:bg-amber-100/80 transition">
               <div class="font-extrabold text-amber-800">第二象限 (左上)：老化/渡假閒置</div>
-              <div class="text-slate-600 text-[11px] mt-0.5">低戶數成長 + 高空屋率 (如礁溪、萬里、平溪、大武偏鄉)</div>
+              <div class="text-slate-600 text-sm mt-0.5">低戶數成長 + 高空屋率 (如礁溪、萬里、平溪、大武偏鄉)</div>
             </div>
             <div onclick="filterQuadrant('Q3_成熟蛋黃穩健區')" class="p-2.5 rounded-xl bg-sky-50/90 border border-sky-200 cursor-pointer hover:bg-sky-100/80 transition">
               <div class="font-extrabold text-sky-800">第三象限 (左下)：成熟蛋黃區</div>
-              <div class="text-slate-600 text-[11px] mt-0.5">人口微減但分戶支撐 + 低空屋 (如大安、信義、中和、彰化)</div>
+              <div class="text-slate-600 text-sm mt-0.5">人口微減但分戶支撐 + 低空屋 (如大安、信義、中和、彰化)</div>
             </div>
             <div onclick="filterQuadrant('Q4_人口紅利真剛需區')" class="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 cursor-pointer hover:bg-emerald-100/80 transition">
               <div class="font-extrabold text-emerald-800">第四象限 (右下)：人口紅利真剛需</div>
-              <div class="text-slate-600 text-[11px] mt-0.5">高戶數成長 + 低空屋去化快 (如竹北、竹市東區、善化、楠梓)</div>
+              <div class="text-slate-600 text-sm mt-0.5">高戶數成長 + 低空屋去化快 (如竹北、竹市東區、善化、楠梓)</div>
             </div>
           </div>
         </div>
 
         <!-- Chart 2: The Decoupling Scissors Chart (5 cols) -->
-        <div class="xl:col-span-5 soft-card warroom-hud-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="xl:col-span-5 soft-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
                   <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
                   視角二：家戶碎裂化與房價脫鉤剪刀差 (The Decoupling Scissors)
                 </h3>
-                <p class="text-xs text-slate-600 mt-0.5" id="scissors-subtitle">
+                <p class="text-[15px] text-slate-600 mt-0.5" id="scissors-subtitle">
                   全台 2016–2025 總人口見頂下滑 vs. 總戶數逆勢創高 vs. 每戶人口跌破 2.5 人
                 </p>
               </div>
-              <button onclick="resetScissorsToNational()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 transition">
+              <button onclick="resetScissorsToNational()" class="px-3 py-1.5 rounded-lg text-[15px] font-semibold bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 transition">
                 切換全國宏觀視角
               </button>
             </div>
@@ -953,10 +368,10 @@
 
           <!-- Explanatory Callout Box -->
           <div class="mt-3.5 p-4 rounded-xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200">
-            <div class="flex items-center gap-2 text-xs font-extrabold text-sky-900 mb-1">
+            <div class="flex items-center gap-2 text-[15px] font-extrabold text-sky-900 mb-1">
               <span>📌 關鍵機制註釋：家戶碎裂化如何掩蓋人口萎縮真相？</span>
             </div>
-            <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed" id="scissors-annotation">
+            <p class="text-[15px] sm:text-base text-slate-700 leading-relaxed" id="scissors-annotation">
               2020 年起台灣總人口正式步入負成長（紅線向下），照理住房需求應萎縮；然而因<strong class="text-amber-800">平均每戶人口由 2.75 人急墜至 2.47 人（橘黃虛線下探）</strong>，相當於每減少 10 萬人口的同時，卻因「核心家庭拆解為單人/雙人戶」反而<strong class="text-sky-800">淨增加逾 88 萬個家戶單位（藍線陡升）</strong>，成為支撐近五年 15~25 坪小宅價格指數飆漲 48.6% 的隱形推手。
             </p>
           </div>
@@ -964,25 +379,25 @@
       </section>
 
       <!-- Section 4: View 3 - What-If Housing Stress Simulator & District Drill-Down -->
-      <section class="soft-card warroom-hud-card rounded-2xl p-5 space-y-5">
+      <section class="soft-card rounded-2xl p-5 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-sky-100 pb-4">
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-amber-500"></span>
               視角三：房市賣壓壓力測試模擬器與行政區下鑽 (What-If Stress Simulator & Drill-Down)
             </h3>
-            <p class="text-xs text-slate-600 mt-0.5">
+            <p class="text-[15px] text-slate-600 mt-0.5">
               即時動態模擬：「囤房稅 2.0 逼出低度用電空屋」＋「建商新成屋完工交屋潮」＋「家戶成長動能放緩」對各行政區超額供給缺口之衝擊
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="applyStressPreset('mild')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition">
+            <button onclick="applyStressPreset('mild')" class="px-3 py-1.5 rounded-lg text-[15px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition">
               情境 A：溫和調控 (釋出10% / 交屋+15%)
             </button>
-            <button onclick="applyStressPreset('baseline')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+            <button onclick="applyStressPreset('baseline')" class="px-3 py-1.5 rounded-lg text-[15px] font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
               情境 B：囤房稅2.0基準 (釋出18% / 交屋+30%)
             </button>
-            <button onclick="applyStressPreset('severe')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 transition">
+            <button onclick="applyStressPreset('severe')" class="px-3 py-1.5 rounded-lg text-[15px] font-semibold bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 transition">
               情境 C：完美風暴壓力測試 (釋出30% / 交屋+50%)
             </button>
           </div>
@@ -992,14 +407,14 @@
           <div class="lg:col-span-5 bg-sky-50/70 rounded-xl p-4 border border-sky-200 space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
               <div class="bg-white p-3 rounded-lg border border-sky-100 shadow-sm">
-                <div class="flex justify-between text-xs mb-1.5">
+                <div class="flex justify-between text-[15px] mb-1.5">
                   <label for="slider-vacancy-release" class="text-slate-800 font-bold">
                     1. 囤房稅逼出低度用電空屋進入租售市場比率 (<code class="text-sky-700">X%</code>)
                   </label>
-                  <span id="val-vacancy-release" class="font-extrabold text-sky-700 text-sm">18%</span>
+                  <span id="val-vacancy-release" class="font-extrabold text-sky-700 text-base">18%</span>
                 </div>
                 <input id="slider-vacancy-release" type="range" min="0" max="40" step="1" value="18" oninput="runStressSimulation()" class="w-full h-2 bg-sky-100 rounded-lg cursor-pointer" />
-                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
                   <span>0% (完全鎖死)</span>
                   <span>20% (中度逼出)</span>
                   <span>40% (全面拋售)</span>
@@ -1007,14 +422,14 @@
               </div>
 
               <div class="bg-white p-3 rounded-lg border border-sky-100 shadow-sm">
-                <div class="flex justify-between text-xs mb-1.5">
+                <div class="flex justify-between text-[15px] mb-1.5">
                   <label for="slider-new-completion" class="text-slate-800 font-bold">
                     2. 新成屋完工交屋潮導致待售餘屋增幅 (<code class="text-amber-700">Y%</code>)
                   </label>
-                  <span id="val-new-completion" class="font-extrabold text-amber-700 text-sm">+30%</span>
+                  <span id="val-new-completion" class="font-extrabold text-amber-700 text-base">+30%</span>
                 </div>
                 <input id="slider-new-completion" type="range" min="0" max="80" step="5" value="30" oninput="runStressSimulation()" class="w-full h-2 bg-amber-100 rounded-lg cursor-pointer" />
-                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
                   <span>0% (維持現況)</span>
                   <span>+40% (大量使照交屋)</span>
                   <span>+80% (建商退戶潮)</span>
@@ -1022,14 +437,14 @@
               </div>
 
               <div class="bg-white p-3 rounded-lg border border-sky-100 shadow-sm">
-                <div class="flex justify-between text-xs mb-1.5">
+                <div class="flex justify-between text-[15px] mb-1.5">
                   <label for="slider-demand-slowdown" class="text-slate-800 font-bold">
                     3. 少子化與信用管制導致家戶成長剛需放緩 (<code class="text-rose-700">Z%</code>)
                   </label>
-                  <span id="val-demand-slowdown" class="font-extrabold text-rose-700 text-sm">-20%</span>
+                  <span id="val-demand-slowdown" class="font-extrabold text-rose-700 text-base">-20%</span>
                 </div>
                 <input id="slider-demand-slowdown" type="range" min="0" max="60" step="5" value="20" oninput="runStressSimulation()" class="w-full h-2 bg-rose-100 rounded-lg cursor-pointer" />
-                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
                   <span>0% (維持原增速)</span>
                   <span>-30% (分戶動能趨緩)</span>
                   <span>-60% (剛需急凍)</span>
@@ -1039,16 +454,16 @@
 
             <div class="pt-2 grid grid-cols-3 gap-2.5 text-center">
               <div class="p-2.5 rounded-lg bg-white border border-rose-200 shadow-sm">
-                <div class="text-[11px] text-slate-600 font-medium">模擬總釋出賣壓</div>
-                <div id="sim-total-supply" class="text-base font-extrabold text-rose-600 mt-0.5">-- 宅</div>
+                <div class="text-sm text-slate-600 font-medium">模擬總釋出賣壓</div>
+                <div id="sim-total-supply" class="text-lg font-extrabold text-rose-600 mt-0.5">-- 宅</div>
               </div>
               <div class="p-2.5 rounded-lg bg-white border border-sky-200 shadow-sm">
-                <div class="text-[11px] text-slate-600 font-medium">年化剛需去化量</div>
-                <div id="sim-annual-demand" class="text-base font-extrabold text-sky-700 mt-0.5">-- 宅/年</div>
+                <div class="text-sm text-slate-600 font-medium">年化剛需去化量</div>
+                <div id="sim-annual-demand" class="text-lg font-extrabold text-sky-700 mt-0.5">-- 宅/年</div>
               </div>
               <div class="p-2.5 rounded-lg bg-white border border-amber-200 shadow-sm">
-                <div class="text-[11px] text-slate-600 font-medium">高危反轉行政區數</div>
-                <div id="sim-red-zones" class="text-base font-extrabold text-amber-700 mt-0.5">-- 區</div>
+                <div class="text-sm text-slate-600 font-medium">高危反轉行政區數</div>
+                <div id="sim-red-zones" class="text-lg font-extrabold text-amber-700 mt-0.5">-- 區</div>
               </div>
             </div>
           </div>
@@ -1057,11 +472,11 @@
             <div id="chart-stress-bar" class="w-full h-[275px] bg-white rounded-lg border border-sky-100 p-2"></div>
 
             <div class="mt-3 p-3.5 rounded-xl bg-rose-50 border border-rose-200">
-              <div class="text-xs font-extrabold text-rose-900 mb-1 flex items-center justify-between">
+              <div class="text-[15px] font-extrabold text-rose-900 mb-1 flex items-center justify-between">
                 <span>⚠️ 壓力測試自動預警結論 (Stress Test Executive Warning)</span>
-                <span id="stress-severity-tag" class="px-2.5 py-0.5 rounded-md bg-rose-200 text-rose-900 text-[11px] font-bold">中高度流動性警訊</span>
+                <span id="stress-severity-tag" class="px-2.5 py-0.5 rounded-md bg-rose-200 text-rose-900 text-sm font-bold">中高度流動性警訊</span>
               </div>
-              <p id="stress-conclusion-text" class="text-xs sm:text-[13px] text-slate-800 leading-relaxed">
+              <p id="stress-conclusion-text" class="text-[15px] sm:text-base text-slate-800 leading-relaxed">
                 正在計算各行政區供需反轉缺口...
               </p>
             </div>
@@ -1071,8 +486,8 @@
         <div class="pt-2 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold text-slate-800">行政區下鑽篩選：</span>
-              <select id="table-region-filter" onchange="renderStressTable()" class="bg-sky-50 border border-sky-300 text-xs font-semibold text-slate-800 rounded-lg px-3 py-1.5">
+              <span class="text-[15px] font-bold text-slate-800">行政區下鑽篩選：</span>
+              <select id="table-region-filter" onchange="renderStressTable()" class="bg-sky-50 border border-sky-300 text-[15px] font-semibold text-slate-800 rounded-lg px-3 py-1.5">
                 <option value="ALL">全部區域屬性</option>
                 <option value="外圍重劃高餘屋區">外圍重劃高餘屋區</option>
                 <option value="科學園區剛需核心區">科學園區剛需核心區</option>
@@ -1082,27 +497,23 @@
                 <option value="偏鄉高齡化空置區">偏鄉高齡化空置區</option>
                 <option value="都會成熟住宅區">都會成熟住宅區</option>
               </select>
-              <input id="table-search-input" type="text" placeholder="搜尋縣市或鄉鎮市區 (如：竹北、北屯、清水、大安)..." oninput="renderStressTable()" class="bg-white border border-sky-300 text-xs text-slate-800 rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:border-sky-600" />
+              <input id="table-search-input" type="text" placeholder="搜尋縣市或鄉鎮市區 (如：竹北、北屯、清水、大安)..." oninput="renderStressTable()" class="bg-white border border-sky-300 text-[15px] text-slate-800 rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:border-sky-600" />
             </div>
-            <div class="text-xs font-medium text-sky-800">
+            <div class="text-[15px] font-medium text-sky-800">
               💡 點擊表格任一列，即可於上方圖表鎖定該行政區之 10 年剪刀差走勢與深度診斷
             </div>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-sky-200 max-h-[440px] shadow-sm">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-sky-100/95 text-slate-800 sticky top-0 z-10 border-b border-sky-200 font-bold">
+          <div class="overflow-y-auto overflow-x-hidden rounded-xl border border-sky-200 max-h-[520px] shadow-sm">
+            <table class="w-full table-fixed text-left border-collapse text-[15px]">
+              <thead class="bg-sky-100/95 text-slate-900 sticky top-0 z-10 border-b border-sky-200 font-bold text-[15px]">
                 <tr>
-                  <th class="py-3 px-3">行政區 (點擊下鑽)</th>
-                  <th class="py-3 px-3">區域屬性 / 四象限</th>
-                  <th class="py-3 px-3 text-right">近5年戶數CAGR</th>
-                  <th class="py-3 px-3 text-right">每戶人口 (縮小率)</th>
-                  <th class="py-3 px-3 text-right">低度用電空屋率</th>
-                  <th class="py-3 px-3 text-right">待售新成屋</th>
-                  <th class="py-3 px-3 text-right">實價單價中位數</th>
-                  <th class="py-3 px-3 text-right">模擬釋出總賣壓</th>
-                  <th class="py-3 px-3 text-right">供需超額缺口</th>
-                  <th class="py-3 px-3 text-center">去化年數與預警</th>
+                  <th class="py-3.5 px-3 w-[22%]">行政區與屬性 (點擊下鑽)</th>
+                  <th class="py-3.5 px-2.5 w-[15%] text-right">戶數成長 / 每戶人口</th>
+                  <th class="py-3.5 px-2.5 w-[14%] text-right">低度用電空屋</th>
+                  <th class="py-3.5 px-2.5 w-[17%] text-right">待售新屋 / 實價</th>
+                  <th class="py-3.5 px-2.5 w-[16%] text-right">模擬賣壓 / 缺口</th>
+                  <th class="py-3.5 px-2.5 w-[16%] text-center">去化年數與預警</th>
                 </tr>
               </thead>
               <tbody id="stress-table-body" class="divide-y divide-sky-100 bg-white">
@@ -1120,13 +531,13 @@
       <div class="soft-panel-blue rounded-2xl p-6 border-l-4 border-l-sky-600">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="px-3 py-1 rounded-full bg-sky-700 text-white text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-sky-700 text-white text-[15px] font-bold">
               極簡故事館 ｜ 小學數學就能懂的房市真相
             </span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            <h2 class="text-2xl sm:text-[26px] font-extrabold text-slate-900 mt-2">
               為什麼台灣「少子化、人口減少」，需要買房的「戶數」卻逆勢暴增近百萬戶？
             </h2>
-            <p class="text-sm text-slate-700 mt-1">
+            <p class="text-base text-slate-700 mt-1">
               拒絕複雜統計術語！用「十年前 vs. 現在」的三個關鍵數字與三張圖卡，一分鐘看懂支撐台灣小宅買氣的底層邏輯。
             </p>
           </div>
@@ -1139,24 +550,24 @@
         <div class="soft-card rounded-2xl p-6 border-t-4 border-t-emerald-500 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded bg-emerald-100 text-emerald-900">
+              <span class="text-[15px] font-extrabold px-2.5 py-1 rounded bg-emerald-100 text-emerald-900">
                 指標 A：全台總人口 (生不如死)
               </span>
-              <span class="text-2xl font-black text-emerald-600">▼ 減少約 24~30 萬人</span>
+              <span class="text-[26px] font-black text-emerald-600">▼ 減少約 24~30 萬人</span>
             </div>
             <div class="mt-4 flex items-baseline justify-between bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
               <div>
-                <div class="text-xs text-slate-500">高峰期 (2019)</div>
-                <div class="text-lg font-bold text-slate-700">2,360.3 萬人</div>
+                <div class="text-[15px] text-slate-500">高峰期 (2019)</div>
+                <div class="text-xl font-bold text-slate-700">2,360.3 萬人</div>
               </div>
-              <div class="text-2xl font-black text-emerald-600">➔</div>
+              <div class="text-[26px] font-black text-emerald-600">➔</div>
               <div class="text-right">
-                <div class="text-xs text-slate-500">2025 最新</div>
-                <div class="text-2xl font-black text-emerald-700">2,336.2 萬人</div>
+                <div class="text-[15px] text-slate-500">2025 最新</div>
+                <div class="text-[26px] font-black text-emerald-700">2,336.2 萬人</div>
               </div>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 mt-3 leading-relaxed">
+          <p class="text-[15px] sm:text-base text-slate-700 mt-3 leading-relaxed">
             💡 <strong>白話解讀：</strong>台灣每年新生兒跌破 13.5 萬人、死亡逾 20 萬人，總人口確實已經開始往下掉！
           </p>
         </div>
@@ -1165,24 +576,24 @@
         <div class="soft-card rounded-2xl p-6 border-t-4 border-t-rose-500 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded bg-rose-100 text-rose-900">
+              <span class="text-[15px] font-extrabold px-2.5 py-1 rounded bg-rose-100 text-rose-900">
                 指標 B：全台總戶數 (逆勢暴衝)
               </span>
-              <span class="text-2xl font-black text-rose-600">▲ 激增近 100 萬戶</span>
+              <span class="text-[26px] font-black text-rose-600">▲ 激增近 100 萬戶</span>
             </div>
             <div class="mt-4 flex items-baseline justify-between bg-rose-50/70 p-4 rounded-xl border border-rose-200">
               <div>
-                <div class="text-xs text-slate-500">2015–2016 基準</div>
-                <div class="text-lg font-bold text-slate-700">846 ~ 856 萬戶</div>
+                <div class="text-[15px] text-slate-500">2015–2016 基準</div>
+                <div class="text-xl font-bold text-slate-700">846 ~ 856 萬戶</div>
               </div>
-              <div class="text-2xl font-black text-rose-600">➔</div>
+              <div class="text-[26px] font-black text-rose-600">➔</div>
               <div class="text-right">
-                <div class="text-xs text-slate-500">2025 最新</div>
-                <div class="text-2xl font-black text-rose-700">944.8 萬戶</div>
+                <div class="text-[15px] text-slate-500">2025 最新</div>
+                <div class="text-[26px] font-black text-rose-700">944.8 萬戶</div>
               </div>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 mt-3 leading-relaxed">
+          <p class="text-[15px] sm:text-base text-slate-700 mt-3 leading-relaxed">
             💡 <strong>白話解讀：</strong>人口變少，但戶口名簿卻多出將近 100 萬本！多出來的近百萬個「新家戶」，正是市場上看屋買房的主力。
           </p>
         </div>
@@ -1191,24 +602,24 @@
         <div class="soft-card rounded-2xl p-6 border-t-4 border-t-amber-500 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded bg-amber-100 text-amber-900">
+              <span class="text-[15px] font-extrabold px-2.5 py-1 rounded bg-amber-100 text-amber-900">
                 指標 C：每戶平均人口 (家庭變小了)
               </span>
-              <span class="text-2xl font-black text-amber-700">2.8人 ➔ 2.47人</span>
+              <span class="text-[26px] font-black text-amber-700">2.8人 ➔ 2.47人</span>
             </div>
             <div class="mt-4 flex items-baseline justify-between bg-amber-50/70 p-4 rounded-xl border border-amber-200">
               <div>
-                <div class="text-xs text-slate-500">十年前 (2015)</div>
-                <div class="text-lg font-bold text-slate-700">約 2.77 ~ 2.80 人</div>
+                <div class="text-[15px] text-slate-500">十年前 (2015)</div>
+                <div class="text-xl font-bold text-slate-700">約 2.77 ~ 2.80 人</div>
               </div>
-              <div class="text-2xl font-black text-amber-600">➔</div>
+              <div class="text-[26px] font-black text-amber-600">➔</div>
               <div class="text-right">
-                <div class="text-xs text-slate-500">2025 最新</div>
-                <div class="text-2xl font-black text-amber-800">2.47 人/戶</div>
+                <div class="text-[15px] text-slate-500">2025 最新</div>
+                <div class="text-[26px] font-black text-amber-800">2.47 人/戶</div>
               </div>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 mt-3 leading-relaxed">
+          <p class="text-[15px] sm:text-base text-slate-700 mt-3 leading-relaxed">
             💡 <strong>白話解讀：</strong>現在全台灣有超過 <strong>58.9%</strong> 的家庭裡「只有 1 個人或 2 個人住」，傳統四口之家已經變成少數！
           </p>
         </div>
@@ -1219,17 +630,17 @@
         <!-- Left Visualization (6 cols) -->
         <div class="lg:col-span-6 soft-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900">
+            <h3 class="text-xl font-extrabold text-slate-900">
               📊 十年前 vs. 現在：極簡雙長條對比圖 (2015 vs 2025)
             </h3>
-            <p class="text-xs text-slate-600 mt-1">
+            <p class="text-[15px] text-slate-600 mt-1">
               一眼看懂：當「每戶人數」從 2.8 人縮小到 2.47 人，同樣 2,300 多萬人需要多少間房子？
             </p>
             <div id="chart-story-compare" class="w-full h-[380px] mt-4 bg-sky-50/50 rounded-xl border border-sky-100 p-3"></div>
           </div>
 
           <!-- Visual Math Box -->
-          <div class="mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-800">
+          <div class="mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-[15px] sm:text-base text-slate-800">
             <div class="font-extrabold text-sky-900 mb-1">🧮 小學除法算給你看：</div>
             <div>• <strong>以前（大家庭時代）</strong>：2,350 萬人 ÷ 每戶 <strong>2.8 人</strong> ＝ 只需要 <strong>839 萬間房</strong></div>
             <div class="mt-1">• <strong>現在（小家戶時代）</strong>：2,336 萬人 ÷ 每戶 <strong>2.47 人</strong> ＝ 卻需要 <strong class="text-rose-700">945 萬間房（多出 106 萬戶需求！）</strong></div>
@@ -1241,12 +652,12 @@
           <!-- Story Card 1 -->
           <div class="soft-card rounded-2xl p-5 border-l-8 border-l-sky-600 hover:translate-x-1 transition">
             <div class="flex items-center gap-3 mb-2">
-              <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-black flex items-center justify-center text-base">1</span>
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-black flex items-center justify-center text-lg">1</span>
+              <h4 class="text-lg sm:text-xl font-extrabold text-slate-900">
                 買房的是「戶」不是「人」：一戶拆成兩三戶！
               </h4>
             </div>
-            <p class="text-sm text-slate-700 leading-relaxed pl-12">
+            <p class="text-base text-slate-700 leading-relaxed pl-12">
               以前爸媽跟兩個成年兒女住在一起，<strong>4 個人只算「1 戶」，只需要 1 間大房子</strong>。現在兒女工作獨立搬出去、不婚不生自己買一間套房或兩房，加上高齡長輩獨居，還有夫妻為了「自用住宅優惠稅率與新青安房貸」分戶設籍——<strong>同樣是 4 個人，現在拆成「3 本戶口名簿」，市場上就瞬間多出 2 間房子的買屋或租屋需求！</strong>
             </p>
           </div>
@@ -1254,12 +665,12 @@
           <!-- Story Card 2 -->
           <div class="soft-card rounded-2xl p-5 border-l-8 border-l-amber-500 hover:translate-x-1 transition">
             <div class="flex items-center gap-3 mb-2">
-              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 font-black flex items-center justify-center text-base">2</span>
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 font-black flex items-center justify-center text-lg">2</span>
+              <h4 class="text-lg sm:text-xl font-extrabold text-slate-900">
                 為什麼小宅買氣爆棚？因為根本住不了大坪數！
               </h4>
             </div>
-            <p class="text-sm text-slate-700 leading-relaxed pl-12">
+            <p class="text-base text-slate-700 leading-relaxed pl-12">
               當全台平均每戶只剩 <strong>2.47 人</strong>（超過一半家庭只有 1~2 人），傳統 45~60 坪的四房大宅不僅總價太高，空間也用不到。這就是為什麼近年建商全面改推 <strong>15~25 坪的「兩房或小三房」</strong>——因為「家戶碎裂化」創造出來的近百萬戶新增需求，幾乎全部集中在低總價小宅，形成強烈的「名目剛需」。
             </p>
           </div>
@@ -1267,12 +678,12 @@
           <!-- Story Card 3 -->
           <div class="soft-card rounded-2xl p-5 border-l-8 border-l-rose-600 hover:translate-x-1 transition">
             <div class="flex items-center gap-3 mb-2">
-              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-900 font-black flex items-center justify-center text-base">3</span>
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-900 font-black flex items-center justify-center text-lg">3</span>
+              <h4 class="text-lg sm:text-xl font-extrabold text-slate-900">
                 未來的盲點在哪裡？當「拆戶」拆到極限之後…
               </h4>
             </div>
-            <p class="text-sm text-slate-700 leading-relaxed pl-12">
+            <p class="text-base text-slate-700 leading-relaxed pl-12">
               靠「大戶拆小戶」撐起買氣有一個物理極限：每戶人數不可能無限縮小到 1.0 人以下。<strong>一旦未來幾年單身與分戶潮達到飽和，而台灣每年少子化（新生兒跌破 13 萬）與高齡自然凋零的缺口持續擴大，「人口負成長的實質巨浪」才會真正拍在沙灘上</strong>——屆時缺乏產業與就業人口流入的外圍重劃區，將首當其衝面臨無人接盤的困境！
             </p>
           </div>
@@ -1287,19 +698,19 @@
       <!-- Timeline Player Bar (2016 - 2025 時間軸推進器置頂) -->
       <div class="soft-card rounded-2xl p-4 border-2 border-sky-200 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button id="btn-timeline-play" onclick="toggleTimelinePlayback()" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md hover:opacity-95 transition flex items-center gap-2">
+          <button id="btn-timeline-play" onclick="toggleTimelinePlayback()" class="px-4 py-2.5 rounded-xl font-extrabold text-[15px] sm:text-base bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md hover:opacity-95 transition flex items-center gap-2">
             <span id="timeline-play-icon">▶</span>
             <span id="timeline-play-text">自動播放歷年演變 (2016➔2025)</span>
           </button>
           <div class="px-3.5 py-1.5 rounded-xl bg-sky-100 border border-sky-300 text-center">
-            <div class="text-[10px] font-bold text-sky-800 uppercase">當前沙盤年份</div>
-            <div id="timeline-year-display" class="text-xl font-black text-sky-950">2025 年</div>
+            <div class="text-sm font-bold text-sky-800 uppercase">當前沙盤年份</div>
+            <div id="timeline-year-display" class="text-2xl font-black text-sky-950">2025 年</div>
           </div>
         </div>
 
         <div class="flex-1 w-full max-w-2xl px-2">
           <input id="timeline-year-slider" type="range" min="2016" max="2025" step="1" value="2025" oninput="onTimelineYearChange(this.value)" class="w-full h-2.5 bg-sky-200 rounded-lg cursor-pointer" />
-          <div class="flex justify-between text-[11px] font-bold text-slate-600 mt-1.5">
+          <div class="flex justify-between text-sm font-bold text-slate-600 mt-1.5">
             <span onclick="onTimelineYearChange(2016)" class="cursor-pointer hover:text-sky-700">2016</span>
             <span onclick="onTimelineYearChange(2017)" class="cursor-pointer hover:text-sky-700">2017</span>
             <span onclick="onTimelineYearChange(2018)" class="cursor-pointer hover:text-sky-700">2018</span>
@@ -1313,7 +724,7 @@
           </div>
         </div>
 
-        <div id="timeline-milestone-badge" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl max-w-xs">
+        <div id="timeline-milestone-badge" class="text-[15px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl max-w-xs">
           📌 2025：每戶人口跌破2.5人(2.47人)，待售餘屋破10.8萬宅
         </div>
       </div>
@@ -1325,25 +736,25 @@
         <div class="lg:col-span-3 flex flex-col justify-between space-y-4">
           <div class="soft-card rounded-2xl p-4 space-y-4 border-t-4 border-t-indigo-600">
             <div>
-              <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-900 text-[11px] font-extrabold">
+              <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-900 text-sm font-extrabold">
                 🎛️ 3D 沙盤操作控制區
               </span>
-              <h2 class="text-base font-extrabold text-slate-900 mt-1.5">
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1.5">
                 台灣歷年空屋與餘屋 3D 沙盤
               </h2>
-              <div id="lod-status-badge" class="mt-2 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 border border-sky-300 text-xs font-extrabold leading-snug">
+              <div id="lod-status-badge" class="mt-2 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 border border-sky-300 text-[15px] font-extrabold leading-snug">
                 目前視角：🗺️ 全台 22 縣市堆疊總合柱
               </div>
             </div>
 
             <!-- 1. 沙盤呈現模式 -->
             <div class="space-y-1.5 pt-2 border-t border-sky-100">
-              <div class="text-xs font-extrabold text-slate-700">① 選擇 3D 沙盤模式：</div>
+              <div class="text-[15px] font-extrabold text-slate-700">① 選擇 3D 沙盤模式：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-3d-mode-map" onclick="switch3DViewMode('geo_map')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-indigo-700 text-white shadow-sm transition">
+                <button id="btn-3d-mode-map" onclick="switch3DViewMode('geo_map')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-indigo-700 text-white shadow-sm transition">
                   🗺️ 3D 台灣地圖沙盤 (縣市⇄鄉鎮)
                 </button>
-                <button id="btn-3d-mode-grid" onclick="switch3DViewMode('matrix_grid')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
+                <button id="btn-3d-mode-grid" onclick="switch3DViewMode('matrix_grid')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
                   🧊 3D 歷年×縣市棋盤矩陣
                 </button>
               </div>
@@ -1351,12 +762,12 @@
 
             <!-- 2. Z軸柱狀高度指標 -->
             <div class="space-y-1.5 pt-2 border-t border-sky-100">
-              <div class="text-xs font-extrabold text-slate-700">② 選擇立體柱高度指標 (Z軸)：</div>
+              <div class="text-[15px] font-extrabold text-slate-700">② 選擇立體柱高度指標 (Z軸)：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-3d-vacancy" onclick="switch3DMetric('low_use_count')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-sky-700 text-white shadow-sm transition">
+                <button id="btn-3d-vacancy" onclick="switch3DMetric('low_use_count')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-sky-700 text-white shadow-sm transition">
                   ⚡ 低度用電 (空屋) 棟數
                 </button>
-                <button id="btn-3d-unsold" onclick="switch3DMetric('unsold_new_housing')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
+                <button id="btn-3d-unsold" onclick="switch3DMetric('unsold_new_housing')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
                   🏗️ 建商待售新成屋存量
                 </button>
               </div>
@@ -1364,24 +775,24 @@
 
             <!-- 3. 縮放層級與區域特寫 -->
             <div class="space-y-1.5 pt-2 border-t border-sky-100">
-              <div class="text-xs font-extrabold text-slate-700">③ 縮放層級與區域快速定位：</div>
+              <div class="text-[15px] font-extrabold text-slate-700">③ 縮放層級與區域快速定位：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-lod-county" onclick="setMapLODLevel('county', null)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-sky-700 text-white shadow-sm transition">
+                <button id="btn-lod-county" onclick="setMapLODLevel('county', null)" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-sky-700 text-white shadow-sm transition">
                   🌏 縮小看全台：22 縣市堆疊總合柱
                 </button>
-                <button id="btn-lod-town" onclick="setMapLODLevel('township', null)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-white text-sky-900 border border-sky-300 hover:bg-sky-100 transition">
+                <button id="btn-lod-town" onclick="setMapLODLevel('township', null)" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-sky-900 border border-sky-300 hover:bg-sky-100 transition">
                   🏘️ 放大看明細：展開 56 鄉鎮市區柱
                 </button>
               </div>
-              <div class="pt-1 text-[11px] font-bold text-slate-500">區域特寫鏡頭 (直接展開鄉鎮柱)：</div>
+              <div class="pt-1 text-sm font-bold text-slate-500">區域特寫鏡頭 (直接展開鄉鎮柱)：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button onclick="focusTaiwanRegion('north')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-xs font-semibold transition">
+                <button onclick="focusTaiwanRegion('north')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-semibold transition">
                   📍 北北基桃 (林口/淡水/青埔/竹北)
                 </button>
-                <button onclick="focusTaiwanRegion('central')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-xs font-semibold transition">
+                <button onclick="focusTaiwanRegion('central')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-semibold transition">
                   📍 竹苗中彰 (西屯/北屯/清水/烏日)
                 </button>
-                <button onclick="focusTaiwanRegion('south')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-xs font-semibold transition">
+                <button onclick="focusTaiwanRegion('south')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-semibold transition">
                   📍 雲嘉南高屏 (善化/永康/楠梓/橋頭)
                 </button>
               </div>
@@ -1389,10 +800,10 @@
 
             <!-- 4. 視角旋轉開關 -->
             <div class="pt-2 border-t border-sky-100">
-              <button onclick="toggle3DAutoRotate()" id="btn-3d-rotate" class="w-full text-center px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-100 transition">
+              <button onclick="toggle3DAutoRotate()" id="btn-3d-rotate" class="w-full text-center px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-100 transition">
                 🔄 自動旋轉：目前關閉 (點擊開啟)
               </button>
-              <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">
+              <p class="text-sm text-slate-500 mt-1.5 leading-snug">
                 💡 提示：直接在地圖上按住滑鼠左鍵可自由調整傾角，滾輪往前推即可展開鄉鎮柱。
               </p>
             </div>
@@ -1407,19 +818,19 @@
         <!-- Right Column (3 cols): 縣市堆疊明細 + 判讀指南 -->
         <div class="lg:col-span-3 flex flex-col justify-between space-y-4">
           <div id="map-selected-breakdown" class="soft-card rounded-2xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200">
-            <div class="text-xs font-extrabold text-indigo-900 mb-1.5 border-b border-sky-200 pb-1.5">
+            <div class="text-[15px] font-extrabold text-indigo-900 mb-1.5 border-b border-sky-200 pb-1.5">
               📊 縣市內各鄉鎮堆疊明細 (點擊柱子查看)
             </div>
-            <div id="map-breakdown-content" class="text-xs text-slate-700 space-y-1 leading-relaxed">
+            <div id="map-breakdown-content" class="text-[15px] text-slate-700 space-y-1 leading-relaxed">
               點擊中間地圖上的任一縣市或鄉鎮立體柱，此處將即時列出該縣市底下各鄉鎮市區的空屋與待售新成屋堆疊貢獻排行。
             </div>
           </div>
 
           <div class="soft-card rounded-2xl p-4 space-y-2.5 flex-1">
-            <h3 class="text-sm font-extrabold text-slate-900 border-b border-sky-100 pb-2">
+            <h3 class="text-base font-extrabold text-slate-900 border-b border-sky-100 pb-2">
               🗺️ 縣市堆疊 ⇄ 鄉鎮拆解判讀指南
             </h3>
-            <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+            <div class="space-y-2.5 text-[15px] text-slate-700 leading-relaxed">
               <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
                 <strong class="text-sky-900 block mb-0.5">① 縮小時：22 縣市總合堆疊柱</strong>
                 當鏡頭拉遠看全台灣時，各縣市底下的鄉鎮數據會自動堆疊加總為一根縣市大柱（滑鼠移上可看各鄉鎮明細）。
@@ -1447,10 +858,10 @@
       <div class="soft-panel-blue rounded-2xl p-6 border-l-4 border-l-emerald-600 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-[15px] font-bold">
               單區白話體檢卡 ｜ 免看複雜統計圖表・一鍵產出診斷成績單
             </span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            <h2 class="text-2xl sm:text-[26px] font-extrabold text-slate-900 mt-2">
               你的行政區會跌嗎？選擇縣市與行政區，立即查看白話體檢報告
             </h2>
           </div>
@@ -1458,20 +869,20 @@
           <!-- Dropdown Selectors -->
           <div class="flex flex-wrap items-center gap-3 bg-white p-3 rounded-2xl border border-sky-200 shadow-sm">
             <div class="flex items-center gap-2">
-              <label for="diag-county-select" class="text-xs font-bold text-slate-700">1. 選擇縣市：</label>
-              <select id="diag-county-select" onchange="onDiagCountyChange()" class="bg-sky-50 border border-sky-300 text-sm font-bold text-slate-900 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-600">
+              <label for="diag-county-select" class="text-[15px] font-bold text-slate-700">1. 選擇縣市：</label>
+              <select id="diag-county-select" onchange="onDiagCountyChange()" class="bg-sky-50 border border-sky-300 text-base font-bold text-slate-900 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-600">
               </select>
             </div>
             <div class="flex items-center gap-2">
-              <label for="diag-town-select" class="text-xs font-bold text-slate-700">2. 選擇行政區：</label>
-              <select id="diag-town-select" onchange="renderDistrictHealthCard()" class="bg-sky-50 border border-sky-300 text-sm font-bold text-sky-900 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-600">
+              <label for="diag-town-select" class="text-[15px] font-bold text-slate-700">2. 選擇行政區：</label>
+              <select id="diag-town-select" onchange="renderDistrictHealthCard()" class="bg-sky-50 border border-sky-300 text-base font-bold text-sky-900 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-600">
               </select>
             </div>
           </div>
         </div>
 
         <!-- Quick Pick Popular Districts -->
-        <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-sky-200/80 text-xs">
+        <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-sky-200/80 text-[15px]">
           <span class="font-bold text-slate-700">🔥 熱門體驗一鍵診斷：</span>
           <button onclick="quickSelectDistrict('66000', '66000060')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺中市・西屯區</button>
           <button onclick="quickSelectDistrict('66000', '66000120')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺中市・清水區</button>
@@ -1490,15 +901,15 @@
         <!-- 1. Header & Traffic Light Status -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-sky-100">
           <div>
-            <div class="flex items-center gap-2 text-xs font-bold text-sky-700 uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-[15px] font-bold text-sky-700 uppercase tracking-wider">
               <span id="hc-region-tag">都會蛋黃核心區</span>
               <span>｜</span>
               <span id="hc-quadrant-tag">Q3_成熟蛋黃穩健區</span>
             </div>
-            <h3 id="hc-district-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+            <h3 id="hc-district-title" class="text-[26px] sm:text-3xl font-black text-slate-900 mt-1">
               臺中市・西屯區 房市體檢成績單
             </h3>
-            <p id="hc-price-subtitle" class="text-sm text-slate-600 mt-1">
+            <p id="hc-price-subtitle" class="text-base text-slate-600 mt-1">
               最新實價登錄單價中位數：<strong class="text-slate-900">-- 萬/坪</strong>（近 5 年房價累計漲幅 <strong class="text-emerald-700">--%</strong>）
             </p>
           </div>
@@ -1507,9 +918,9 @@
           <div id="hc-light-box" class="px-6 py-4 rounded-2xl border-2 flex items-center gap-4 shadow-sm">
             <div id="hc-light-icon" class="text-4xl">🟢</div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider opacity-80">綜合健康狀態燈號</div>
-              <div id="hc-light-title" class="text-lg sm:text-xl font-black">綠燈：剛需健康支撐區</div>
-              <div id="hc-light-desc" class="text-xs mt-0.5">自住點燈率高、去化動能穩健</div>
+              <div class="text-[15px] font-bold uppercase tracking-wider opacity-80">綜合健康狀態燈號</div>
+              <div id="hc-light-title" class="text-xl sm:text-2xl font-black">綠燈：剛需健康支撐區</div>
+              <div id="hc-light-desc" class="text-[15px] mt-0.5">自住點燈率高、去化動能穩健</div>
             </div>
           </div>
         </div>
@@ -1520,19 +931,19 @@
           <div class="rounded-2xl p-5 bg-sky-50/70 border border-sky-200 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-sky-900 bg-sky-200/80 px-2.5 py-1 rounded-md">
+                <span class="text-[15px] font-extrabold text-sky-900 bg-sky-200/80 px-2.5 py-1 rounded-md">
                   白話指標 ①：家戶人口吸納力
                 </span>
-                <span id="hc-ind1-level" class="text-lg font-black text-sky-800">高 (強勁流入)</span>
+                <span id="hc-ind1-level" class="text-xl font-black text-sky-800">高 (強勁流入)</span>
               </div>
-              <div id="hc-ind1-main" class="text-2xl font-black text-slate-900 mt-3">
+              <div id="hc-ind1-main" class="text-[26px] font-black text-slate-900 mt-3">
                 戶數年成長 +1.85%
               </div>
-              <div id="hc-ind1-sub" class="text-xs font-semibold text-slate-600 mt-1">
+              <div id="hc-ind1-sub" class="text-[15px] font-semibold text-slate-600 mt-1">
                 總戶數 -- 戶 ｜ 平均每戶 -- 人（5年縮小 --%）
               </div>
             </div>
-            <p id="hc-ind1-explain" class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-sky-100 leading-relaxed">
+            <p id="hc-ind1-explain" class="text-[15px] sm:text-base text-slate-700 bg-white p-3.5 rounded-xl border border-sky-100 leading-relaxed">
               --
             </p>
           </div>
@@ -1541,19 +952,19 @@
           <div class="rounded-2xl p-5 bg-amber-50/70 border border-amber-200 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-amber-900 bg-amber-200/80 px-2.5 py-1 rounded-md">
+                <span class="text-[15px] font-extrabold text-amber-900 bg-amber-200/80 px-2.5 py-1 rounded-md">
                   白話指標 ②：夜間點燈率與空屋體感
                 </span>
-                <span id="hc-ind2-level" class="text-lg font-black text-amber-800">點燈率 91.2%</span>
+                <span id="hc-ind2-level" class="text-xl font-black text-amber-800">點燈率 91.2%</span>
               </div>
-              <div id="hc-ind2-main" class="text-xl sm:text-2xl font-black text-slate-900 mt-3">
+              <div id="hc-ind2-main" class="text-2xl sm:text-[26px] font-black text-slate-900 mt-3">
                 每 10 間房有 0.9 間沒人用電
               </div>
               <!-- 10 Houses Visual Icons -->
-              <div id="hc-houses-visual" class="flex items-center gap-1.5 text-xl mt-2 py-1.5 px-3 bg-white rounded-xl border border-amber-100">
+              <div id="hc-houses-visual" class="flex items-center gap-1.5 text-2xl mt-2 py-1.5 px-3 bg-white rounded-xl border border-amber-100">
               </div>
             </div>
-            <p id="hc-ind2-explain" class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-amber-100 leading-relaxed">
+            <p id="hc-ind2-explain" class="text-[15px] sm:text-base text-slate-700 bg-white p-3.5 rounded-xl border border-amber-100 leading-relaxed">
               --
             </p>
           </div>
@@ -1562,19 +973,19 @@
           <div class="rounded-2xl p-5 bg-rose-50/70 border border-rose-200 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-rose-900 bg-rose-200/80 px-2.5 py-1 rounded-md">
+                <span class="text-[15px] font-extrabold text-rose-900 bg-rose-200/80 px-2.5 py-1 rounded-md">
                   白話指標 ③：建商新屋存貨壓力
                 </span>
-                <span id="hc-ind3-level" class="text-lg font-black text-rose-800">中度水位</span>
+                <span id="hc-ind3-level" class="text-xl font-black text-rose-800">中度水位</span>
               </div>
-              <div id="hc-ind3-main" class="text-2xl font-black text-slate-900 mt-3">
+              <div id="hc-ind3-main" class="text-[26px] font-black text-slate-900 mt-3">
                 待售新成屋 -- 宅
               </div>
-              <div id="hc-ind3-sub" class="text-xs font-semibold text-slate-600 mt-1">
+              <div id="hc-ind3-sub" class="text-[15px] font-semibold text-slate-600 mt-1">
                 空屋壓力係數：-- ｜ 存量占全區住宅稅籍 --%
               </div>
             </div>
-            <p id="hc-ind3-explain" class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-rose-100 leading-relaxed">
+            <p id="hc-ind3-explain" class="text-[15px] sm:text-base text-slate-700 bg-white p-3.5 rounded-xl border border-rose-100 leading-relaxed">
               --
             </p>
           </div>
@@ -1582,13 +993,13 @@
 
         <!-- 3. Consultant Plain-Spoken Conclusion Box (顧問大白話總結) -->
         <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-100/90 via-blue-50 to-indigo-100/80 border-2 border-sky-300 shadow-sm">
-          <div class="flex items-center gap-2 text-sm font-black text-sky-900 mb-2">
+          <div class="flex items-center gap-2 text-base font-black text-sky-900 mb-2">
             <span>🎙️ 首席顧問大白話總結與實戰建議 (Executive Plain-Language Verdict)</span>
           </div>
-          <p id="hc-consultant-summary" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+          <p id="hc-consultant-summary" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
             --
           </p>
-          <p id="hc-consultant-detail" class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+          <p id="hc-consultant-detail" class="text-[15px] sm:text-base text-slate-700 mt-2 leading-relaxed">
             --
           </p>
         </div>
@@ -1597,8 +1008,8 @@
 
   </main>
 
-  <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 py-6 border-t border-sky-200/80 text-center text-xs text-slate-700 font-medium bg-white/60 backdrop-blur-sm rounded-t-2xl">
-    🏘️ 台灣房市空屋率、家戶結構與房價矛盾分析戰情室 ｜ Zero-Cost Local First Architecture ($0 TWD) ｜ SQLite + Pydantic + ECharts 5 + ECharts GL 3D
+  <footer class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-sky-200/80 text-center text-[15px] text-slate-600 font-medium">
+    台灣房市空屋率、家戶結構與房價矛盾分析戰情室 ｜ Zero-Cost Local First ($0 TWD) ｜ SQLite + Pydantic + ECharts 5 + ECharts GL 3D
   </footer>
 
   <script>
@@ -1839,13 +1250,13 @@
           position: 'top',
           color: '#1e293b',
           fontWeight: '600',
-          fontSize: 10.5
+          fontSize: 13
         },
         emphasis: {
           focus: 'series',
           label: {
             show: true,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: 'bold',
             color: '#0f172a'
           }
@@ -1864,7 +1275,7 @@
           label: {
             color: '#1e293b',
             fontWeight: 'bold',
-            fontSize: 11
+            fontSize: 13
           },
           data: [
             { xAxis: 1.25, name: '戶數成長分水嶺 (1.25%)' },
@@ -1880,13 +1291,13 @@
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           borderColor: '#93c5fd',
           borderWidth: 1.5,
-          textStyle: { color: '#0f172a', fontSize: 12 },
+          textStyle: { color: '#0f172a', fontSize: 14 },
           formatter: function (params) {
             const d = params.data.raw;
             if (!d) return '';
             return `
               <div class="font-extrabold text-sm text-sky-800 mb-1">${d.county_name}${d.town_name} (${d.region_group})</div>
-              <div class="text-xs space-y-0.5 text-slate-700">
+              <div class="text-sm space-y-1 text-slate-700">
                 <div>象限分類：<strong style="color:${QUADRANT_COLORS[d.quadrant_category]}">${d.quadrant_category}</strong></div>
                 <div>近5年戶數年複合成長率 (X軸)：<strong>+${d.household_cagr_5y}%</strong></div>
                 <div>低度用電空屋率 (Y軸)：<strong>${d.vacancy_rate}%</strong> (${d.low_use_count.toLocaleString()} 宅)</div>
@@ -1900,7 +1311,7 @@
         },
         legend: {
           top: 4,
-          textStyle: { color: '#1e293b', fontSize: 11.5, fontWeight: '600' }
+          textStyle: { color: '#1e293b', fontSize: 13.5, fontSize: 13, fontWeight: '600' }
         },
         grid: {
           left: '8%',
@@ -1912,21 +1323,21 @@
           name: '近5年戶數年複合成長率 CAGR (%) → 剛需動能',
           nameLocation: 'middle',
           nameGap: 28,
-          nameTextStyle: { color: '#1e293b', fontSize: 12, fontWeight: 'bold' },
+          nameTextStyle: { color: '#1e293b', fontSize: 14, fontWeight: 'bold' },
           type: 'value',
           splitLine: { lineStyle: { color: '#dbeafe' } },
           axisLine: { lineStyle: { color: '#64748b' } },
-          axisLabel: { color: '#334155', fontWeight: '600', formatter: '{value}%' }
+          axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600', formatter: '{value}%' }
         },
         yAxis: {
           name: '低度用電空屋率 (%) → 潛在賣壓',
           nameLocation: 'middle',
           nameGap: 42,
-          nameTextStyle: { color: '#1e293b', fontSize: 12, fontWeight: 'bold' },
+          nameTextStyle: { color: '#1e293b', fontSize: 14, fontWeight: 'bold' },
           type: 'value',
           splitLine: { lineStyle: { color: '#dbeafe' } },
           axisLine: { lineStyle: { color: '#64748b' } },
-          axisLabel: { color: '#334155', fontWeight: '600', formatter: '{value}%' }
+          axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600', formatter: '{value}%' }
         },
         series: series
       };
@@ -1985,13 +1396,13 @@
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           borderColor: '#93c5fd',
           borderWidth: 1.5,
-          textStyle: { color: '#0f172a', fontSize: 12 },
+          textStyle: { color: '#0f172a', fontSize: 14 },
           formatter: function (params) {
             const idx = params[0].dataIndex;
             const raw = data[idx];
             return `
               <div class="font-extrabold text-sky-800 mb-1">${raw.year} 年全國房市與家戶結構剪刀差</div>
-              <div class="text-xs space-y-0.5 text-slate-700">
+              <div class="text-sm space-y-1 text-slate-700">
                 <div>📌 關鍵里程碑：<span class="text-amber-800 font-semibold">${raw.milestone_note}</span></div>
                 <div>總人口數：<strong class="text-rose-600">${raw.total_population_wan} 萬人</strong> (指數 ${popIndex[idx]})</div>
                 <div>總戶數：<strong class="text-sky-700">${raw.total_households_wan} 萬戶</strong> (指數 ${hhIndex[idx]})</div>
@@ -2004,7 +1415,7 @@
         },
         legend: {
           top: 4,
-          textStyle: { color: '#1e293b', fontSize: 11, fontWeight: '600' }
+          textStyle: { color: '#1e293b', fontSize: 13, fontSize: 13, fontWeight: '600' }
         },
         grid: {
           left: '9%',
@@ -2015,7 +1426,7 @@
         xAxis: {
           type: 'category',
           data: years,
-          axisLabel: { color: '#334155', fontWeight: '600' },
+          axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600' },
           axisLine: { lineStyle: { color: '#64748b' } }
         },
         yAxis: [
@@ -2024,18 +1435,18 @@
             name: '定基指數 (2016=100)',
             min: 96,
             max: 152,
-            nameTextStyle: { color: '#1e293b', fontSize: 11, fontWeight: 'bold' },
+            nameTextStyle: { color: '#1e293b', fontSize: 13, fontWeight: 'bold' },
             splitLine: { lineStyle: { color: '#dbeafe' } },
-            axisLabel: { color: '#334155', fontWeight: '600' }
+            axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600' }
           },
           {
             type: 'value',
             name: '每戶人口 (人/戶)',
             min: 2.35,
             max: 2.85,
-            nameTextStyle: { color: '#b45309', fontSize: 11, fontWeight: 'bold' },
+            nameTextStyle: { color: '#b45309', fontSize: 13, fontWeight: 'bold' },
             splitLine: { show: false },
-            axisLabel: { color: '#b45309', fontWeight: '600', formatter: '{value}人' }
+            axisLabel: { color: '#b45309', fontSize: 13, fontWeight: '600', formatter: '{value}人' }
           }
         ],
         series: [
@@ -2114,13 +1525,13 @@
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           borderColor: '#93c5fd',
           borderWidth: 1.5,
-          textStyle: { color: '#0f172a', fontSize: 12 },
+          textStyle: { color: '#0f172a', fontSize: 14 },
           formatter: function (params) {
             const idx = params[0].dataIndex;
             const r = history[idx];
             return `
               <div class="font-extrabold text-sky-800 mb-1">${r.year} 年 ${r.county_name}${r.town_name}</div>
-              <div class="text-xs space-y-0.5 text-slate-700">
+              <div class="text-sm space-y-1 text-slate-700">
                 <div>總人口數：<strong>${r.population.toLocaleString()} 人</strong> (指數 ${popIndex[idx]})</div>
                 <div>總戶數：<strong class="text-sky-700">${r.households.toLocaleString()} 戶</strong> (指數 ${hhIndex[idx]})</div>
                 <div>平均每戶人口：<strong class="text-amber-700">${r.avg_household_size} 人/戶</strong></div>
@@ -2132,7 +1543,7 @@
         },
         legend: {
           top: 4,
-          textStyle: { color: '#1e293b', fontSize: 11, fontWeight: '600' }
+          textStyle: { color: '#1e293b', fontSize: 13, fontSize: 13, fontWeight: '600' }
         },
         grid: {
           left: '9%',
@@ -2143,22 +1554,22 @@
         xAxis: {
           type: 'category',
           data: years,
-          axisLabel: { color: '#334155', fontWeight: '600' }
+          axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600' }
         },
         yAxis: [
           {
             type: 'value',
             name: '定基指數 (2016=100)',
-            nameTextStyle: { color: '#1e293b', fontSize: 11, fontWeight: 'bold' },
+            nameTextStyle: { color: '#1e293b', fontSize: 13, fontWeight: 'bold' },
             splitLine: { lineStyle: { color: '#dbeafe' } },
-            axisLabel: { color: '#334155', fontWeight: '600' }
+            axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600' }
           },
           {
             type: 'value',
             name: '每戶人口 (人)',
-            nameTextStyle: { color: '#b45309', fontSize: 11, fontWeight: 'bold' },
+            nameTextStyle: { color: '#b45309', fontSize: 13, fontWeight: 'bold' },
             splitLine: { show: false },
-            axisLabel: { color: '#b45309', fontWeight: '600', formatter: '{value}人' }
+            axisLabel: { color: '#b45309', fontSize: 13, fontWeight: '600', formatter: '{value}人' }
           }
         ],
         series: [
@@ -2292,7 +1703,7 @@
         backgroundColor: 'transparent',
         title: {
           text: '模擬超額供給賣壓 Top 12 行政區 (空屋逼出量 + 新成屋交屋餘屋 vs. 年化剛需去化量)',
-          textStyle: { color: '#0f172a', fontSize: 12, fontWeight: 'bold' },
+          textStyle: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' },
           left: 4,
           top: 2
         },
@@ -2302,11 +1713,11 @@
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           borderColor: '#93c5fd',
           borderWidth: 1.5,
-          textStyle: { color: '#0f172a', fontSize: 12 }
+          textStyle: { color: '#0f172a', fontSize: 14 }
         },
         legend: {
           top: 24,
-          textStyle: { color: '#1e293b', fontSize: 11, fontWeight: '600' }
+          textStyle: { color: '#1e293b', fontSize: 13, fontSize: 13, fontWeight: '600' }
         },
         grid: {
           left: '16%',
@@ -2317,12 +1728,12 @@
         xAxis: {
           type: 'value',
           splitLine: { lineStyle: { color: '#e2e8f0' } },
-          axisLabel: { color: '#334155', fontWeight: '600', formatter: '{value}宅' }
+          axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600', formatter: '{value}宅' }
         },
         yAxis: {
           type: 'category',
           data: names,
-          axisLabel: { color: '#1e293b', fontSize: 11, fontWeight: '600' }
+          axisLabel: { color: '#1e293b', fontSize: 13, fontSize: 13, fontWeight: '600' }
         },
         series: [
           {
@@ -2394,50 +1805,44 @@
       tbody.innerHTML = filtered.map(d => {
         let badgeHtml = '';
         if (d.yearsToClear >= 3.5) {
-          badgeHtml = `<span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 font-bold">🔴 ${d.yearsToClear}年 (高危泡沫)</span>`;
+          badgeHtml = `<span class="inline-block px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-bold text-sm leading-tight">🔴 ${d.yearsToClear}年<span class="block text-[13px] font-semibold">高危泡沫</span></span>`;
         } else if (d.yearsToClear >= 2.0) {
-          badgeHtml = `<span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 font-bold">🟡 ${d.yearsToClear}年 (議價擴大)</span>`;
+          badgeHtml = `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 font-bold text-sm leading-tight">🟡 ${d.yearsToClear}年<span class="block text-[13px] font-semibold">議價擴大</span></span>`;
         } else {
-          badgeHtml = `<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">🟢 ${d.yearsToClear}年 (剛需支撐)</span>`;
+          badgeHtml = `<span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-sm leading-tight">🟢 ${d.yearsToClear}年<span class="block text-[13px] font-semibold">剛需支撐</span></span>`;
         }
 
         const qColor = QUADRANT_COLORS[d.quadrant_category] || '#475569';
+        const qShort = d.quadrant_category.replace('_', ' ');
 
         return `
           <tr onclick="selectDistrictForDeepDive('${d.town_code}')" class="hover:bg-sky-50/90 cursor-pointer transition">
-            <td class="py-2.5 px-3 font-extrabold text-slate-900">
-              ${d.county_name}${d.town_name}
-              <span class="block text-[10px] text-slate-500 font-normal">代碼: ${d.town_code}</span>
+            <td class="py-3 px-3 align-middle">
+              <div class="font-extrabold text-base text-slate-900 truncate">${d.county_name}${d.town_name}</div>
+              <div class="text-sm font-medium text-slate-600 truncate">${d.region_group}</div>
+              <div class="text-[13px] font-bold truncate" style="color:${qColor}">${qShort}</div>
             </td>
-            <td class="py-2.5 px-3">
-              <span class="text-slate-800 font-semibold block">${d.region_group}</span>
-              <span class="text-[11px] font-bold" style="color:${qColor}">${d.quadrant_category}</span>
+            <td class="py-3 px-2.5 text-right align-middle">
+              <div class="font-extrabold text-base ${d.household_cagr_5y >= 1.25 ? 'text-sky-700' : 'text-slate-800'}">
+                ${d.household_cagr_5y >= 0 ? '+' : ''}${d.household_cagr_5y}%/年
+              </div>
+              <div class="text-sm text-slate-600 font-medium">${d.avg_household_size}人 <span class="text-amber-700 font-semibold">(縮${d.household_shrink_rate}%)</span></div>
             </td>
-            <td class="py-2.5 px-3 text-right font-bold ${d.household_cagr_5y >= 1.25 ? 'text-sky-700' : 'text-slate-700'}">
-              ${d.household_cagr_5y >= 0 ? '+' : ''}${d.household_cagr_5y}%
+            <td class="py-3 px-2.5 text-right align-middle">
+              <div class="font-extrabold text-base ${d.vacancy_rate >= 12 ? 'text-rose-600' : 'text-slate-900'}">${d.vacancy_rate}%</div>
+              <div class="text-sm text-slate-600">${d.low_use_count.toLocaleString()} 宅</div>
             </td>
-            <td class="py-2.5 px-3 text-right text-slate-800 font-medium">
-              ${d.avg_household_size} 人
-              <span class="block text-[10px] text-amber-700 font-semibold">縮小 ${d.household_shrink_rate}%</span>
+            <td class="py-3 px-2.5 text-right align-middle">
+              <div class="font-extrabold text-base text-amber-800">${d.unsold_new_housing.toLocaleString()} 宅</div>
+              <div class="text-sm text-emerald-800 font-bold">${d.median_unit_price_ping}萬/坪 (+${d.price_growth_5y}%)</div>
             </td>
-            <td class="py-2.5 px-3 text-right font-bold ${d.vacancy_rate >= 12 ? 'text-rose-600' : 'text-slate-800'}">
-              ${d.vacancy_rate}%
-              <span class="block text-[10px] text-slate-500 font-normal">${d.low_use_count.toLocaleString()} 宅</span>
+            <td class="py-3 px-2.5 text-right align-middle">
+              <div class="font-extrabold text-base text-rose-700">${d.totalSimulatedSupply.toLocaleString()} 宅</div>
+              <div class="text-sm font-bold ${d.excessSupplyGap > 0 ? 'text-rose-600' : 'text-emerald-700'}">
+                缺口 ${d.excessSupplyGap > 0 ? '+' : ''}${d.excessSupplyGap.toLocaleString()}
+              </div>
             </td>
-            <td class="py-2.5 px-3 text-right font-bold text-amber-800">
-              ${d.unsold_new_housing.toLocaleString()} 宅
-            </td>
-            <td class="py-2.5 px-3 text-right text-emerald-800 font-bold">
-              ${d.median_unit_price_ping} 萬/坪
-              <span class="block text-[10px] text-emerald-700 font-semibold">5年 +${d.price_growth_5y}%</span>
-            </td>
-            <td class="py-2.5 px-3 text-right font-extrabold text-rose-700">
-              ${d.totalSimulatedSupply.toLocaleString()} 宅
-            </td>
-            <td class="py-2.5 px-3 text-right font-extrabold ${d.excessSupplyGap > 0 ? 'text-rose-600' : 'text-emerald-700'}">
-              ${d.excessSupplyGap > 0 ? '+' : ''}${d.excessSupplyGap.toLocaleString()} 宅
-            </td>
-            <td class="py-2.5 px-3 text-center">
+            <td class="py-3 px-2.5 text-center align-middle">
               ${badgeHtml}
             </td>
           </tr>
@@ -2469,7 +1874,7 @@
         },
         legend: {
           top: 6,
-          textStyle: { color: '#0f172a', fontSize: 12, fontWeight: 'bold' }
+          textStyle: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' }
         },
         grid: {
           left: '10%',
@@ -2480,7 +1885,7 @@
         xAxis: {
           type: 'category',
           data: ['全台總人口 (萬人)', '全台總戶數 (萬戶)', '1~2人小家戶占比 (%)'],
-          axisLabel: { color: '#0f172a', fontSize: 12, fontWeight: 'bold' },
+          axisLabel: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' },
           axisLine: { lineStyle: { color: '#64748b' } }
         },
         yAxis: [
@@ -2491,7 +1896,7 @@
             max: 2500,
             nameTextStyle: { color: '#1e293b', fontWeight: 'bold' },
             splitLine: { lineStyle: { color: '#dbeafe' } },
-            axisLabel: { color: '#334155', fontWeight: '600' }
+            axisLabel: { color: '#334155', fontSize: 13, fontWeight: '600' }
           },
           {
             type: 'value',
@@ -2515,7 +1920,7 @@
               position: 'top',
               color: '#334155',
               fontWeight: 'bold',
-              fontSize: 11
+              fontSize: 13
             }
           },
           {
@@ -2532,7 +1937,7 @@
               position: 'top',
               color: '#0f172a',
               fontWeight: '900',
-              fontSize: 12,
+              fontSize: 14,
               formatter: function (p) {
                 if (p.dataIndex === 0) return p.value + '萬 (▼減)';
                 if (p.dataIndex === 1) return p.value + '萬 (▲暴增)';
@@ -2925,7 +2330,7 @@
             textStyle: {
               color: '#ffffff',
               backgroundColor: '#0369a1',
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: 'bold',
               padding: [3, 6],
               borderRadius: 4
@@ -2951,7 +2356,7 @@
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           borderColor: '#93c5fd',
           borderWidth: 1.5,
-          textStyle: { color: '#0f172a', fontSize: 12 },
+          textStyle: { color: '#0f172a', fontSize: 14 },
           formatter: function (params) {
             const d = params.data;
             if (!d) return '';
@@ -2994,7 +2399,7 @@
           right: 12,
           top: 'center',
           text: ['房價飆漲 (+85%)', '平穩基期 (0%)'],
-          textStyle: { color: '#1e293b', fontWeight: 'bold', fontSize: 11 },
+          textStyle: { color: '#1e293b', fontWeight: 'bold', fontSize: 13 },
           inRange: {
             color: ['#1d4ed8', '#0284c7', '#10b981', '#f59e0b', '#f97316', '#e11d48']
           }
@@ -3016,7 +2421,7 @@
               show: true,
               textStyle: {
                 color: '#0f172a',
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: 'bold',
                 backgroundColor: 'rgba(255,255,255,0.88)',
                 padding: [2, 5],
@@ -3118,7 +2523,7 @@
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           borderColor: '#93c5fd',
           borderWidth: 1.5,
-          textStyle: { color: '#0f172a', fontSize: 12 },
+          textStyle: { color: '#0f172a', fontSize: 14 },
           formatter: function (params) {
             const d = params.data;
             return `
@@ -3141,7 +2546,7 @@
           right: 12,
           top: 'center',
           text: ['房價飆漲 (+85%)', '平穩基期 (0%)'],
-          textStyle: { color: '#1e293b', fontWeight: 'bold', fontSize: 11 },
+          textStyle: { color: '#1e293b', fontWeight: 'bold', fontSize: 13 },
           inRange: {
             color: ['#1d4ed8', '#0284c7', '#10b981', '#f59e0b', '#f97316', '#e11d48']
           }
@@ -3150,21 +2555,21 @@
           type: 'category',
           name: '主要縣市 (X軸)',
           data: countyLabels,
-          nameTextStyle: { color: '#0f172a', fontSize: 12, fontWeight: 'bold' },
-          axisLabel: { color: '#1e293b', fontSize: 11, fontWeight: 'bold', interval: 0 }
+          nameTextStyle: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' },
+          axisLabel: { color: '#1e293b', fontSize: 13, fontWeight: 'bold', interval: 0 }
         },
         yAxis3D: {
           type: 'category',
           name: '歷年年份 (Y軸)',
           data: years.map(String),
-          nameTextStyle: { color: '#0f172a', fontSize: 12, fontWeight: 'bold' },
-          axisLabel: { color: '#334155', fontSize: 11, fontWeight: 'bold' }
+          nameTextStyle: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' },
+          axisLabel: { color: '#334155', fontSize: 13, fontWeight: 'bold' }
         },
         zAxis3D: {
           type: 'value',
           name: zAxisName,
           max: Math.ceil(maxZ * 1.08),
-          nameTextStyle: { color: '#be123c', fontSize: 12, fontWeight: 'bold' },
+          nameTextStyle: { color: '#be123c', fontSize: 14, fontWeight: 'bold' },
           axisLabel: { color: '#334155', fontSize: 10 }
         },
         grid3D: {
@@ -3209,7 +2614,7 @@
               label: {
                 show: true,
                 textStyle: {
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: 'bold',
                   color: '#0f172a',
                   backgroundColor: 'rgba(255,255,255,0.85)',
@@ -3419,38 +2824,6 @@
       document.getElementById('hc-consultant-summary').textContent = oneLineVerdict;
       document.getElementById('hc-consultant-detail').textContent =
         `系統詳細診斷紀錄：${d.narrative_diagnosis}`;
-    }
-
-    // Background Visual Theme Switcher (3套完全不同的表頭與全頁插畫世界)
-    let currentBgThemeIdx = 0;
-    const BG_THEMES = [
-      { key: 'default', icon: '🏘️', label: '背景：溫馨小鎮插畫', bodyClass: '', sceneIdx: 0 },
-      { key: 'blueprint', icon: '🏗️', label: '背景：建築工程吊車', bodyClass: 'theme-blueprint', sceneIdx: 1 },
-      { key: 'warmtown', icon: '🎡', label: '背景：櫻花摩天輪城', bodyClass: 'theme-warmtown', sceneIdx: 2 }
-    ];
-
-    function cycleWarRoomBgTheme() {
-      currentBgThemeIdx = (currentBgThemeIdx + 1) % BG_THEMES.length;
-      const t = BG_THEMES[currentBgThemeIdx];
-      document.body.classList.remove('theme-blueprint', 'theme-warmtown');
-      if (t.bodyClass) {
-        document.body.classList.add(t.bodyClass);
-      }
-
-      // Toggle distinct full-page background illustration scenes & header banner scenes
-      for (let i = 0; i <= 2; i++) {
-        const bgScene = document.getElementById(`bg-scene-${i}`);
-        const headerScene = document.getElementById(`header-scene-${i}`);
-        if (bgScene) {
-          bgScene.classList.toggle('hidden', i !== t.sceneIdx);
-        }
-        if (headerScene) {
-          headerScene.classList.toggle('hidden', i !== t.sceneIdx);
-        }
-      }
-
-      document.getElementById('bg-theme-icon').textContent = t.icon;
-      document.getElementById('bg-theme-label').textContent = t.label;
     }
 
     window.addEventListener('DOMContentLoaded', initDashboard);
