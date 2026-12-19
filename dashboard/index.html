@@ -12,7 +12,7 @@
   <script src="https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js"></script>
   <!-- Load Local Pipeline Generated Data Bundle & Taiwan 3D Map GeoJSON -->
   <script src="../data/dashboard_data.js"></script>
-  <script src="../data/taiwan_map_geo.js"></script>
+  <script src="../data/taiwan_map_geo.js?v=20261219"></script>
   <style>
     html {
       font-size: 16px;
@@ -2005,7 +2005,7 @@
     let currentMapLOD = 'county';      // 'county' (22縣市堆疊總合柱) | 'township' (56鄉鎮市區獨立柱)
     let currentTimelineYear = 2025;
     let timelineTimer = null;
-    let mapCameraDistance = 108;
+    let mapCameraDistance = 128;
     let mapCameraAlpha = 50;
     let mapCameraBeta = 0;
     let mapCameraCenter = [...TAIWAN_SPINE_PIVOT];
@@ -2095,7 +2095,7 @@
       updateRotateButtonUI();
 
       if (lodLevel === 'county') {
-        mapCameraDistance = 108;
+        mapCameraDistance = 128;
         mapCameraAlpha = 50;
         mapCameraBeta = 0;
         mapCameraCenter = [...TAIWAN_SPINE_PIVOT];
@@ -2440,9 +2440,9 @@
         geo3D: {
           map: 'taiwan_counties',
           regionHeight: 2.8,
-          boxWidth: 76,
-          boxDepth: 126,
-          boxHeight: 36,
+          boxWidth: 96,
+          boxDepth: 112,
+          boxHeight: 32,
           shading: 'lambert',
           itemStyle: {
             color: '#dbeafe',
@@ -2473,17 +2473,15 @@
             distance: mapCameraDistance,
             alpha: mapCameraAlpha,
             beta: mapCameraBeta,
-            minAlpha: 18,
-            maxAlpha: 85,
-            minBeta: -45,
-            maxBeta: 45,
+            minAlpha: 15,
+            maxAlpha: 88,
             center: mapCameraCenter,
             minDistance: 36,
-            maxDistance: 180,
-            rotateSensitivity: 1.6,
-            zoomSensitivity: 1.4,
-            panSensitivity: 1.2,
-            damping: 0.35
+            maxDistance: 210,
+            rotateSensitivity: 2.0,
+            zoomSensitivity: 1.8,
+            panSensitivity: 1.3,
+            damping: 0.25
           },
           light: {
             main: {
