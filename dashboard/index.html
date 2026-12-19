@@ -574,13 +574,13 @@
               </span>
               <span class="text-xl font-bold text-emerald-700 whitespace-nowrap">▼ 減少約 24~30 萬人</span>
             </div>
-            <div class="mt-3.5 grid grid-cols-11 items-center bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200">
-              <div class="col-span-5">
+            <div class="mt-3.5 flex items-center justify-center gap-4 sm:gap-6 bg-emerald-50/70 py-3 px-4 rounded-xl border border-emerald-200">
+              <div class="text-center">
                 <div class="text-sm text-slate-500 whitespace-nowrap">高峰期 (2019)</div>
                 <div class="text-lg font-semibold text-slate-700 whitespace-nowrap">2,360.3 萬人</div>
               </div>
-              <div class="col-span-1 text-center text-xl font-bold text-emerald-600">➔</div>
-              <div class="col-span-5 text-right">
+              <div class="text-xl font-bold text-emerald-600 shrink-0">➔</div>
+              <div class="text-center">
                 <div class="text-sm text-slate-500 whitespace-nowrap">2025 最新</div>
                 <div class="text-xl font-bold text-emerald-700 whitespace-nowrap">2,336.2 萬人</div>
               </div>
@@ -600,13 +600,13 @@
               </span>
               <span class="text-xl font-bold text-rose-700 whitespace-nowrap">▲ 激增近 100 萬戶</span>
             </div>
-            <div class="mt-3.5 grid grid-cols-11 items-center bg-rose-50/70 p-3.5 rounded-xl border border-rose-200">
-              <div class="col-span-5">
+            <div class="mt-3.5 flex items-center justify-center gap-4 sm:gap-6 bg-rose-50/70 py-3 px-4 rounded-xl border border-rose-200">
+              <div class="text-center">
                 <div class="text-sm text-slate-500 whitespace-nowrap">2015–2016 基準</div>
                 <div class="text-lg font-semibold text-slate-700 whitespace-nowrap">846~856 萬戶</div>
               </div>
-              <div class="col-span-1 text-center text-xl font-bold text-rose-600">➔</div>
-              <div class="col-span-5 text-right">
+              <div class="text-xl font-bold text-rose-600 shrink-0">➔</div>
+              <div class="text-center">
                 <div class="text-sm text-slate-500 whitespace-nowrap">2025 最新</div>
                 <div class="text-xl font-bold text-rose-700 whitespace-nowrap">944.8 萬戶</div>
               </div>
@@ -626,13 +626,13 @@
               </span>
               <span class="text-xl font-bold text-amber-700 whitespace-nowrap">2.8人 ➔ 2.47人</span>
             </div>
-            <div class="mt-3.5 grid grid-cols-11 items-center bg-amber-50/70 p-3.5 rounded-xl border border-amber-200">
-              <div class="col-span-5">
+            <div class="mt-3.5 flex items-center justify-center gap-4 sm:gap-6 bg-amber-50/70 py-3 px-4 rounded-xl border border-amber-200">
+              <div class="text-center">
                 <div class="text-sm text-slate-500 whitespace-nowrap">十年前 (2015)</div>
                 <div class="text-lg font-semibold text-slate-700 whitespace-nowrap">2.77~2.80 人</div>
               </div>
-              <div class="col-span-1 text-center text-xl font-bold text-amber-600">➔</div>
-              <div class="col-span-5 text-right">
+              <div class="text-xl font-bold text-amber-600 shrink-0">➔</div>
+              <div class="text-center">
                 <div class="text-sm text-slate-500 whitespace-nowrap">2025 最新</div>
                 <div class="text-xl font-bold text-amber-800 whitespace-nowrap">2.47 人/戶</div>
               </div>
@@ -934,7 +934,7 @@
           </div>
 
           <!-- Traffic Light Box -->
-          <div id="hc-light-box" class="px-5 py-3.5 rounded-2xl border-2 flex items-center gap-4 shadow-sm shrink-0">
+          <div id="hc-light-box" class="px-5 py-3 rounded-xl border-2 flex items-center gap-3.5 shadow-sm shrink-0">
             <div id="hc-light-icon" class="text-4xl">🟢</div>
             <div>
               <div class="text-sm font-medium uppercase tracking-wider opacity-80">綜合健康狀態燈號</div>
@@ -961,6 +961,8 @@
               <div id="hc-ind1-sub" class="text-[15px] text-slate-600 mt-1 font-normal">
                 總戶數 -- 戶 ｜ 平均每戶 -- 人（5年縮小 --%）
               </div>
+              <!-- Visual Meter for Indicator 1 -->
+              <div id="hc-ind1-visual" class="mt-2.5 py-2 px-3 bg-white rounded-xl border border-sky-100"></div>
             </div>
             <p id="hc-ind1-explain" class="text-base text-slate-700 bg-white p-3.5 rounded-xl border border-sky-100 leading-relaxed font-normal">
               --
@@ -1003,6 +1005,8 @@
               <div id="hc-ind3-sub" class="text-[15px] text-slate-600 mt-1 font-normal">
                 空屋壓力係數：-- ｜ 存量占全區住宅稅籍 --%
               </div>
+              <!-- Visual Meter for Indicator 3 -->
+              <div id="hc-ind3-visual" class="mt-2.5 py-2 px-3 bg-white rounded-xl border border-rose-100"></div>
             </div>
             <p id="hc-ind3-explain" class="text-base text-slate-700 bg-white p-3.5 rounded-xl border border-rose-100 leading-relaxed font-normal">
               --
@@ -2759,18 +2763,29 @@
       const ind1Level = document.getElementById('hc-ind1-level');
       if (d.household_cagr_5y >= 1.6) {
         ind1Level.textContent = '高 (強勁移入與分戶)';
-        ind1Level.className = 'text-lg font-black text-emerald-700';
+        ind1Level.className = 'text-lg font-semibold text-emerald-700 whitespace-nowrap';
       } else if (d.household_cagr_5y >= 0.8) {
         ind1Level.textContent = '中 (分戶支撐穩健)';
-        ind1Level.className = 'text-lg font-black text-sky-700';
+        ind1Level.className = 'text-lg font-semibold text-sky-700 whitespace-nowrap';
       } else {
         ind1Level.textContent = '低 (人口外流老化)';
-        ind1Level.className = 'text-lg font-black text-rose-700';
+        ind1Level.className = 'text-lg font-semibold text-rose-700 whitespace-nowrap';
       }
       document.getElementById('hc-ind1-main').textContent =
         `戶數年成長 ${d.household_cagr_5y >= 0 ? '+' : ''}${d.household_cagr_5y}% / 年`;
       document.getElementById('hc-ind1-sub').textContent =
         `總戶數 ${d.households.toLocaleString()} 戶 ｜ 平均每戶 ${d.avg_household_size} 人（5年縮小 ${d.household_shrink_rate}%）`;
+
+      const cagrPct = Math.max(8, Math.min(100, Math.round((d.household_cagr_5y / 3.0) * 100)));
+      const cagrColor = d.household_cagr_5y >= 1.6 ? 'bg-emerald-500' : (d.household_cagr_5y >= 0.8 ? 'bg-sky-500' : 'bg-rose-400');
+      document.getElementById('hc-ind1-visual').innerHTML = `
+        <div class="flex items-center justify-between text-sm text-slate-600 mb-1">
+          <span>家戶吸納動能</span>
+          <span class="font-semibold text-sky-800">${d.household_cagr_5y >= 1.6 ? '強勁擴張' : (d.household_cagr_5y >= 0.8 ? '溫和穩健' : '成長停滯')}</span>
+        </div>
+        <div class="w-full h-2.5 bg-sky-100 rounded-full overflow-hidden">
+          <div class="${cagrColor} h-full rounded-full transition-all" style="width:${cagrPct}%"></div>
+        </div>`;
       document.getElementById('hc-ind1-explain').innerHTML =
         d.population_change_5y >= 0
           ? `該區近 5 年總人口成長 <strong>+${d.population_change_5y}%</strong>，加上小家庭分戶效應，每年穩定新增約 <strong>${Math.round(d.households * d.household_cagr_5y / 100).toLocaleString()} 戶</strong> 購屋或租屋家庭。`
@@ -2784,12 +2799,13 @@
         `每 10 間房子約有 ${darkPer10} 間沒人用電`;
 
       const darkIconsCount = Math.max(1, Math.min(9, Math.round(darkPer10)));
-      let housesHtml = '<div class="flex flex-wrap items-center gap-1.5">';
+      let housesHtml = '<div class="w-full flex flex-wrap items-center justify-between gap-1">';
+      housesHtml += '<div class="flex items-center gap-1">';
       for (let i = 1; i <= 10; i++) {
         if (i <= 10 - darkIconsCount) {
           housesHtml += `
-            <div title="有人居住・夜間溫暖點燈" class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-300 flex items-center justify-center shadow-sm transform hover:scale-110 transition">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <div title="有人居住・夜間點燈" class="w-6 h-6 rounded bg-amber-50 border border-amber-300 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
                 <path d="M3 11L12 3.5L21 11" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M5.5 10V19.5H18.5V10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
                 <rect x="9.5" y="13" width="5" height="4.5" rx="0.8" fill="#fde047" stroke="#eab308" stroke-width="1"/>
@@ -2797,8 +2813,8 @@
             </div>`;
         } else {
           housesHtml += `
-            <div title="低度用電・無人常住空屋" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center opacity-55 grayscale">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <div title="低度用電・空屋" class="w-6 h-6 rounded bg-slate-100 border border-slate-300 flex items-center justify-center opacity-55 grayscale">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
                 <path d="M3 11L12 3.5L21 11" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M5.5 10V19.5H18.5V10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
                 <rect x="9.5" y="13" width="5" height="4.5" rx="0.8" fill="#475569"/>
@@ -2806,7 +2822,7 @@
             </div>`;
         }
       }
-      housesHtml += `<span class="text-xs font-extrabold text-amber-900 ml-1.5 bg-amber-100/80 px-2 py-0.5 rounded-md border border-amber-300">${10 - darkIconsCount}間亮燈 : ${darkIconsCount}間空屋</span></div>`;
+      housesHtml += `</div><span class="text-sm font-semibold text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded border border-amber-300 whitespace-nowrap">${10 - darkIconsCount}亮 : ${darkIconsCount}暗</span></div>`;
       document.getElementById('hc-houses-visual').innerHTML = housesHtml;
       document.getElementById('hc-ind2-explain').innerHTML =
         `全區共有 <strong>${d.housing_stock.toLocaleString()} 宅</strong> 房屋稅籍住宅，其中低度用電（空屋）達 <strong class="text-rose-700">${d.low_use_count.toLocaleString()} 宅（空屋率 ${d.vacancy_rate}%）</strong>。` +
@@ -2819,18 +2835,29 @@
       const stockShare = +((d.unsold_new_housing / d.housing_stock) * 100).toFixed(2);
       if (d.unsold_new_housing >= 2500 || stockShare >= 3.0) {
         ind3Level.textContent = '高壓警戒 (餘屋堆積)';
-        ind3Level.className = 'text-lg font-black text-rose-700';
+        ind3Level.className = 'text-lg font-semibold text-rose-700 whitespace-nowrap';
       } else if (d.unsold_new_housing >= 1000) {
         ind3Level.textContent = '中度水位 (推案活躍)';
-        ind3Level.className = 'text-lg font-black text-amber-800';
+        ind3Level.className = 'text-lg font-semibold text-amber-800 whitespace-nowrap';
       } else {
         ind3Level.textContent = '低水位 (供給稀缺)';
-        ind3Level.className = 'text-lg font-black text-emerald-700';
+        ind3Level.className = 'text-lg font-semibold text-emerald-700 whitespace-nowrap';
       }
       document.getElementById('hc-ind3-main').textContent =
         `待售新成屋 ${d.unsold_new_housing.toLocaleString()} 宅`;
       document.getElementById('hc-ind3-sub').textContent =
         `空屋壓力係數：${d.vacancy_pressure_index} ｜ 新屋餘屋占全區住宅 ${stockShare}%`;
+
+      const invPct = Math.max(8, Math.min(100, Math.round((d.unsold_new_housing / 5000) * 100)));
+      const invColor = (d.unsold_new_housing >= 2500 || stockShare >= 3.0) ? 'bg-rose-500' : (d.unsold_new_housing >= 1000 ? 'bg-amber-500' : 'bg-emerald-500');
+      document.getElementById('hc-ind3-visual').innerHTML = `
+        <div class="flex items-center justify-between text-sm text-slate-600 mb-1">
+          <span>餘屋存量水位</span>
+          <span class="font-semibold ${(d.unsold_new_housing >= 2500 || stockShare >= 3.0) ? 'text-rose-700' : 'text-slate-700'}">占全區 ${stockShare}%</span>
+        </div>
+        <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+          <div class="${invColor} h-full rounded-full transition-all" style="width:${invPct}%"></div>
+        </div>`;
       document.getElementById('hc-ind3-explain').innerHTML =
         d.unsold_new_housing >= 2200
           ? `建商手上尚未賣出的新成屋高達 <strong class="text-rose-700">${d.unsold_new_housing.toLocaleString()} 宅</strong>，未來 1~2 年若遇交屋潮與囤房稅 2.0 雙重夾擊，建商與早期投資客讓利競價壓力大。`
