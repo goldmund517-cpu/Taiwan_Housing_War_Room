@@ -89,10 +89,23 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-200 selection:text-sky-950 pb-10">
 
-  <!-- Compact Professional Soft Sky-Blue Header -->
-  <header class="border-b border-sky-200 bg-white/95 backdrop-blur-md shadow-sm">
-    <div class="h-1 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600"></div>
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+  <!-- Compact Professional Soft Sky-Blue Header with Right-Side Aerial Skyline Fade -->
+  <header class="relative overflow-hidden border-b border-sky-200 bg-white shadow-sm">
+    <!-- High-Key Aerial Skyline Photo (Visible on Right, Smoothly Fading Left) -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <img
+        src="./assets/header-skyline.jpg"
+        alt=""
+        class="w-full h-full object-cover object-[center_42%] brightness-110 contrast-95 opacity-80"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, rgba(246, 250, 255, 0.99) 0%, rgba(244, 249, 255, 0.95) 38%, rgba(240, 247, 255, 0.72) 58%, rgba(240, 247, 255, 0.25) 82%, rgba(240, 247, 255, 0.14) 100%);"
+      ></div>
+    </div>
+
+    <div class="relative z-10 h-1 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600"></div>
+    <div class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center shadow-sm font-bold text-white text-base shrink-0">
@@ -103,37 +116,37 @@
               <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
                 台灣房市空屋率、家戶結構與房價矛盾分析戰情室
               </h1>
-              <span class="text-sm font-bold text-sky-800 bg-sky-100/90 px-2.5 py-0.5 rounded-md border border-sky-200">
+              <span class="text-sm font-bold text-sky-900 bg-sky-100/90 backdrop-blur-sm px-2.5 py-0.5 rounded-md border border-sky-200/90">
                 2016–2025 ｜ 56 核心行政區
               </span>
             </div>
-            <p class="text-sm text-slate-600 mt-0.5">
+            <p class="text-sm text-slate-700 mt-0.5">
               資料來源：內政部不動產資訊平台、內政部戶政司、政府資料開放平台 (data.gov.tw)
             </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+        <div class="flex items-center gap-2 text-xs text-slate-700 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-sky-200/80 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>本機零成本 ($0) · RAM &lt; 45 MB</span>
         </div>
       </div>
 
       <!-- Navigation Tabs Bar (單列精簡功能導覽) -->
-      <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-sky-100" aria-label="War Room Tabs">
+      <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-sky-200/60" aria-label="War Room Tabs">
         <button id="tab-btn-0" onclick="switchWarRoomTab(0)" class="tab-btn-active w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
           <span>📊</span>
           <span>綜合戰情室</span>
         </button>
-        <button id="tab-btn-1" onclick="switchWarRoomTab(1)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+        <button id="tab-btn-1" onclick="switchWarRoomTab(1)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2 backdrop-blur-sm">
           <span>📖</span>
           <span>一分鐘看懂人口與戶數真相</span>
         </button>
-        <button id="tab-btn-2" onclick="switchWarRoomTab(2)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+        <button id="tab-btn-2" onclick="switchWarRoomTab(2)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2 backdrop-blur-sm">
           <span>🗺️</span>
           <span>3D 台灣地圖沙盤推演</span>
         </button>
-        <button id="tab-btn-3" onclick="switchWarRoomTab(3)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2">
+        <button id="tab-btn-3" onclick="switchWarRoomTab(3)" class="tab-btn-inactive w-full justify-center px-3 py-2.5 rounded-xl text-base sm:text-[17px] font-bold whitespace-nowrap border transition flex items-center gap-2 backdrop-blur-sm">
           <span>🩺</span>
           <span>你的行政區會跌嗎？</span>
         </button>
