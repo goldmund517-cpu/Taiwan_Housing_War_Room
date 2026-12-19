@@ -549,99 +549,97 @@
     <!-- [分頁 1: 一分鐘看懂「人口 vs 戶數」真相 (極簡故事館)]                     -->
     <!-- ===================================================================== -->
     <div id="tab-panel-1" class="hidden space-y-6">
-      <div class="soft-panel-blue rounded-2xl p-6 border-l-4 border-l-sky-600">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="px-3 py-1 rounded-full bg-sky-700 text-white text-[15px] font-bold">
-              極簡故事館 ｜ 小學數學就能懂的房市真相
-            </span>
-            <h2 class="text-2xl sm:text-[26px] font-semibold text-slate-900 mt-2">
-              為什麼台灣「少子化、人口減少」，需要買房的「戶數」卻逆勢暴增近百萬戶？
-            </h2>
-            <p class="text-base text-slate-700 mt-1">
-              拒絕複雜統計術語！用「十年前 vs. 現在」的三個關鍵數字與三張圖卡，一分鐘看懂支撐台灣小宅買氣的底層邏輯。
-            </p>
-          </div>
+      <div class="soft-panel-blue rounded-2xl p-5 border-l-4 border-l-sky-600">
+        <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-md bg-sky-700 text-white text-sm font-semibold">
+            極簡故事館 ｜ 小學數學就能懂的房市真相
+          </span>
         </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+          為什麼台灣「少子化、人口減少」，需要買房的「戶數」卻逆勢暴增近百萬戶？
+        </h2>
+        <p class="text-base text-slate-700 mt-1 font-normal">
+          拒絕複雜統計術語！用「十年前 vs. 現在」的三個關鍵數字與三張圖卡，一分鐘看懂支撐台灣小宅買氣的底層邏輯。
+        </p>
       </div>
 
-      <!-- 3 Giant Plain-Language Indicator Cards (指標 A / B / C) -->
+      <!-- 3 Plain-Language Indicator Cards (指標 A / B / C) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- 指標 A：全台總人口 (綠色向下箭頭) -->
-        <div class="soft-card rounded-2xl p-6 border-t-4 border-t-emerald-500 flex flex-col justify-between">
+        <!-- 指標 A：全台總人口 -->
+        <div class="soft-card rounded-2xl p-5 border-t-4 border-t-emerald-500 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="text-[15px] font-semibold px-2.5 py-1 rounded bg-emerald-100 text-emerald-900">
+            <div class="flex flex-col gap-1.5 items-start">
+              <span class="text-[15px] font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 whitespace-nowrap">
                 指標 A：全台總人口 (生不如死)
               </span>
-              <span class="text-[26px] font-bold text-emerald-600">▼ 減少約 24~30 萬人</span>
+              <span class="text-xl font-bold text-emerald-700 whitespace-nowrap">▼ 減少約 24~30 萬人</span>
             </div>
-            <div class="mt-4 flex items-baseline justify-between bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
-              <div>
-                <div class="text-[15px] text-slate-500">高峰期 (2019)</div>
-                <div class="text-xl font-bold text-slate-700">2,360.3 萬人</div>
+            <div class="mt-3.5 grid grid-cols-11 items-center bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200">
+              <div class="col-span-5">
+                <div class="text-sm text-slate-500 whitespace-nowrap">高峰期 (2019)</div>
+                <div class="text-lg font-semibold text-slate-700 whitespace-nowrap">2,360.3 萬人</div>
               </div>
-              <div class="text-[26px] font-bold text-emerald-600">➔</div>
-              <div class="text-right">
-                <div class="text-[15px] text-slate-500">2025 最新</div>
-                <div class="text-[26px] font-bold text-emerald-700">2,336.2 萬人</div>
+              <div class="col-span-1 text-center text-xl font-bold text-emerald-600">➔</div>
+              <div class="col-span-5 text-right">
+                <div class="text-sm text-slate-500 whitespace-nowrap">2025 最新</div>
+                <div class="text-xl font-bold text-emerald-700 whitespace-nowrap">2,336.2 萬人</div>
               </div>
             </div>
           </div>
-          <p class="text-[15px] sm:text-base text-slate-700 mt-3 leading-relaxed">
-            💡 <strong>白話解讀：</strong>台灣每年新生兒跌破 13.5 萬人、死亡逾 20 萬人，總人口確實已經開始往下掉！
+          <p class="text-base text-slate-700 mt-3 leading-relaxed font-normal">
+            💡 <span class="font-semibold text-slate-900">白話解讀：</span>台灣每年新生兒跌破 13.5 萬人、死亡逾 20 萬人，總人口確實已經開始往下掉！
           </p>
         </div>
 
-        <!-- 指標 B：全台總戶數 (紅色向上箭頭) -->
-        <div class="soft-card rounded-2xl p-6 border-t-4 border-t-rose-500 flex flex-col justify-between">
+        <!-- 指標 B：全台總戶數 -->
+        <div class="soft-card rounded-2xl p-5 border-t-4 border-t-rose-500 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="text-[15px] font-semibold px-2.5 py-1 rounded bg-rose-100 text-rose-900">
+            <div class="flex flex-col gap-1.5 items-start">
+              <span class="text-[15px] font-semibold px-2.5 py-1 rounded-md bg-rose-100 text-rose-900 whitespace-nowrap">
                 指標 B：全台總戶數 (逆勢暴衝)
               </span>
-              <span class="text-[26px] font-bold text-rose-600">▲ 激增近 100 萬戶</span>
+              <span class="text-xl font-bold text-rose-700 whitespace-nowrap">▲ 激增近 100 萬戶</span>
             </div>
-            <div class="mt-4 flex items-baseline justify-between bg-rose-50/70 p-4 rounded-xl border border-rose-200">
-              <div>
-                <div class="text-[15px] text-slate-500">2015–2016 基準</div>
-                <div class="text-xl font-bold text-slate-700">846 ~ 856 萬戶</div>
+            <div class="mt-3.5 grid grid-cols-11 items-center bg-rose-50/70 p-3.5 rounded-xl border border-rose-200">
+              <div class="col-span-5">
+                <div class="text-sm text-slate-500 whitespace-nowrap">2015–2016 基準</div>
+                <div class="text-lg font-semibold text-slate-700 whitespace-nowrap">846~856 萬戶</div>
               </div>
-              <div class="text-[26px] font-bold text-rose-600">➔</div>
-              <div class="text-right">
-                <div class="text-[15px] text-slate-500">2025 最新</div>
-                <div class="text-[26px] font-bold text-rose-700">944.8 萬戶</div>
+              <div class="col-span-1 text-center text-xl font-bold text-rose-600">➔</div>
+              <div class="col-span-5 text-right">
+                <div class="text-sm text-slate-500 whitespace-nowrap">2025 最新</div>
+                <div class="text-xl font-bold text-rose-700 whitespace-nowrap">944.8 萬戶</div>
               </div>
             </div>
           </div>
-          <p class="text-[15px] sm:text-base text-slate-700 mt-3 leading-relaxed">
-            💡 <strong>白話解讀：</strong>人口變少，但戶口名簿卻多出將近 100 萬本！多出來的近百萬個「新家戶」，正是市場上看屋買房的主力。
+          <p class="text-base text-slate-700 mt-3 leading-relaxed font-normal">
+            💡 <span class="font-semibold text-slate-900">白話解讀：</span>人口變少，但戶口名簿卻多出將近 100 萬本！多出來的近百萬個「新家戶」，正是市場上看屋買房的主力。
           </p>
         </div>
 
-        <!-- 指標 C：每戶平均人口 (2.8 -> 2.47) -->
-        <div class="soft-card rounded-2xl p-6 border-t-4 border-t-amber-500 flex flex-col justify-between">
+        <!-- 指標 C：每戶平均人口 -->
+        <div class="soft-card rounded-2xl p-5 border-t-4 border-t-amber-500 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="text-[15px] font-semibold px-2.5 py-1 rounded bg-amber-100 text-amber-900">
-                指標 C：每戶平均人口 (家庭變小了)
+            <div class="flex flex-col gap-1.5 items-start">
+              <span class="text-[15px] font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 whitespace-nowrap">
+                指標 C：每戶平均人口 (家庭變小)
               </span>
-              <span class="text-[26px] font-bold text-amber-700">2.8人 ➔ 2.47人</span>
+              <span class="text-xl font-bold text-amber-700 whitespace-nowrap">2.8人 ➔ 2.47人</span>
             </div>
-            <div class="mt-4 flex items-baseline justify-between bg-amber-50/70 p-4 rounded-xl border border-amber-200">
-              <div>
-                <div class="text-[15px] text-slate-500">十年前 (2015)</div>
-                <div class="text-xl font-bold text-slate-700">約 2.77 ~ 2.80 人</div>
+            <div class="mt-3.5 grid grid-cols-11 items-center bg-amber-50/70 p-3.5 rounded-xl border border-amber-200">
+              <div class="col-span-5">
+                <div class="text-sm text-slate-500 whitespace-nowrap">十年前 (2015)</div>
+                <div class="text-lg font-semibold text-slate-700 whitespace-nowrap">2.77~2.80 人</div>
               </div>
-              <div class="text-[26px] font-bold text-amber-600">➔</div>
-              <div class="text-right">
-                <div class="text-[15px] text-slate-500">2025 最新</div>
-                <div class="text-[26px] font-bold text-amber-800">2.47 人/戶</div>
+              <div class="col-span-1 text-center text-xl font-bold text-amber-600">➔</div>
+              <div class="col-span-5 text-right">
+                <div class="text-sm text-slate-500 whitespace-nowrap">2025 最新</div>
+                <div class="text-xl font-bold text-amber-800 whitespace-nowrap">2.47 人/戶</div>
               </div>
             </div>
           </div>
-          <p class="text-[15px] sm:text-base text-slate-700 mt-3 leading-relaxed">
-            💡 <strong>白話解讀：</strong>現在全台灣有超過 <strong>58.9%</strong> 的家庭裡「只有 1 個人或 2 個人住」，傳統四口之家已經變成少數！
+          <p class="text-base text-slate-700 mt-3 leading-relaxed font-normal">
+            💡 <span class="font-semibold text-slate-900">白話解讀：</span>現在全台灣有超過 <span class="font-semibold text-slate-900">58.9%</span> 的家庭裡「只有 1 個人或 2 個人住」，傳統四口之家已經變成少數！
           </p>
         </div>
       </div>
@@ -649,63 +647,63 @@
       <!-- Main Split: Left Simple Dual-Bar Chart + Right 3 Story Cards -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- Left Visualization (6 cols) -->
-        <div class="lg:col-span-6 soft-card rounded-2xl p-6 flex flex-col justify-between">
+        <div class="lg:col-span-6 soft-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <h3 class="text-xl font-semibold text-slate-900">
+            <h3 class="text-xl font-bold text-slate-900">
               📊 十年前 vs. 現在：極簡雙長條對比圖 (2015 vs 2025)
             </h3>
-            <p class="text-[15px] text-slate-600 mt-1">
+            <p class="text-[15px] text-slate-600 mt-1 font-normal">
               一眼看懂：當「每戶人數」從 2.8 人縮小到 2.47 人，同樣 2,300 多萬人需要多少間房子？
             </p>
             <div id="chart-story-compare" class="w-full h-[380px] mt-4 bg-sky-50/50 rounded-xl border border-sky-100 p-3"></div>
           </div>
 
           <!-- Visual Math Box -->
-          <div class="mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-[15px] sm:text-base text-slate-800">
-            <div class="font-semibold text-sky-900 mb-1">🧮 小學除法算給你看：</div>
-            <div>• <strong>以前（大家庭時代）</strong>：2,350 萬人 ÷ 每戶 <strong>2.8 人</strong> ＝ 只需要 <strong>839 萬間房</strong></div>
-            <div class="mt-1">• <strong>現在（小家戶時代）</strong>：2,336 萬人 ÷ 每戶 <strong>2.47 人</strong> ＝ 卻需要 <strong class="text-rose-700">945 萬間房（多出 106 萬戶需求！）</strong></div>
+          <div class="mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-base text-slate-800 font-normal space-y-1">
+            <div class="font-semibold text-sky-900">🧮 小學除法算給你看：</div>
+            <div>• <span class="font-semibold">以前（大家庭時代）</span>：2,350 萬人 ÷ 每戶 <span class="font-semibold">2.8 人</span> ＝ 只需要 <span class="font-semibold">839 萬間房</span></div>
+            <div>• <span class="font-semibold">現在（小家戶時代）</span>：2,336 萬人 ÷ 每戶 <span class="font-semibold">2.47 人</span> ＝ 卻需要 <span class="font-semibold text-rose-700">945 萬間房（多出 106 萬戶需求！）</span></div>
           </div>
         </div>
 
         <!-- Right 3 Story Cards (6 cols) -->
-        <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+        <div class="lg:col-span-6 flex flex-col justify-between gap-4">
           <!-- Story Card 1 -->
-          <div class="soft-card rounded-2xl p-5 border-l-8 border-l-sky-600 hover:translate-x-1 transition">
+          <div class="soft-card rounded-2xl p-5 border-l-8 border-l-sky-600 flex-1 flex flex-col justify-center">
             <div class="flex items-center gap-3 mb-2">
-              <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-bold flex items-center justify-center text-lg">1</span>
-              <h4 class="text-lg sm:text-xl font-semibold text-slate-900">
+              <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-800 font-bold flex items-center justify-center text-base shrink-0">1</span>
+              <h4 class="text-lg font-bold text-slate-900">
                 買房的是「戶」不是「人」：一戶拆成兩三戶！
               </h4>
             </div>
-            <p class="text-base text-slate-700 leading-relaxed pl-12">
-              以前爸媽跟兩個成年兒女住在一起，<strong>4 個人只算「1 戶」，只需要 1 間大房子</strong>。現在兒女工作獨立搬出去、不婚不生自己買一間套房或兩房，加上高齡長輩獨居，還有夫妻為了「自用住宅優惠稅率與新青安房貸」分戶設籍——<strong>同樣是 4 個人，現在拆成「3 本戶口名簿」，市場上就瞬間多出 2 間房子的買屋或租屋需求！</strong>
+            <p class="text-base text-slate-700 leading-relaxed pl-11 font-normal">
+              以前爸媽跟兩個成年兒女住在一起，4 個人只算「1 戶」，只需要 1 間大房子。現在兒女工作獨立搬出去、不婚不生自己買一間套房或兩房，加上高齡長輩獨居，還有夫妻為了「自用住宅優惠稅率與新青安房貸」分戶設籍——<span class="font-semibold text-slate-900">同樣 4 個人拆成「3 本戶口名簿」，市場就瞬間多出 2 間房子的買屋或租屋需求！</span>
             </p>
           </div>
 
           <!-- Story Card 2 -->
-          <div class="soft-card rounded-2xl p-5 border-l-8 border-l-amber-500 hover:translate-x-1 transition">
+          <div class="soft-card rounded-2xl p-5 border-l-8 border-l-amber-500 flex-1 flex flex-col justify-center">
             <div class="flex items-center gap-3 mb-2">
-              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-lg">2</span>
-              <h4 class="text-lg sm:text-xl font-semibold text-slate-900">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-base shrink-0">2</span>
+              <h4 class="text-lg font-bold text-slate-900">
                 為什麼小宅買氣爆棚？因為根本住不了大坪數！
               </h4>
             </div>
-            <p class="text-base text-slate-700 leading-relaxed pl-12">
-              當全台平均每戶只剩 <strong>2.47 人</strong>（超過一半家庭只有 1~2 人），傳統 45~60 坪的四房大宅不僅總價太高，空間也用不到。這就是為什麼近年建商全面改推 <strong>15~25 坪的「兩房或小三房」</strong>——因為「家戶碎裂化」創造出來的近百萬戶新增需求，幾乎全部集中在低總價小宅，形成強烈的「名目剛需」。
+            <p class="text-base text-slate-700 leading-relaxed pl-11 font-normal">
+              當全台平均每戶只剩 <span class="font-semibold text-slate-900">2.47 人</span>（超過一半家庭只有 1~2 人），傳統 45~60 坪的四房大宅不僅總價太高，空間也用不到。這就是為什麼近年建商全面改推 <span class="font-semibold text-slate-900">15~25 坪的「兩房或小三房」</span>——新增家戶需求幾乎全部集中在低總價小宅，形成強烈的名目剛需。
             </p>
           </div>
 
           <!-- Story Card 3 -->
-          <div class="soft-card rounded-2xl p-5 border-l-8 border-l-rose-600 hover:translate-x-1 transition">
+          <div class="soft-card rounded-2xl p-5 border-l-8 border-l-rose-600 flex-1 flex flex-col justify-center">
             <div class="flex items-center gap-3 mb-2">
-              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-900 font-bold flex items-center justify-center text-lg">3</span>
-              <h4 class="text-lg sm:text-xl font-semibold text-slate-900">
+              <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-900 font-bold flex items-center justify-center text-base shrink-0">3</span>
+              <h4 class="text-lg font-bold text-slate-900">
                 未來的盲點在哪裡？當「拆戶」拆到極限之後…
               </h4>
             </div>
-            <p class="text-base text-slate-700 leading-relaxed pl-12">
-              靠「大戶拆小戶」撐起買氣有一個物理極限：每戶人數不可能無限縮小到 1.0 人以下。<strong>一旦未來幾年單身與分戶潮達到飽和，而台灣每年少子化（新生兒跌破 13 萬）與高齡自然凋零的缺口持續擴大，「人口負成長的實質巨浪」才會真正拍在沙灘上</strong>——屆時缺乏產業與就業人口流入的外圍重劃區，將首當其衝面臨無人接盤的困境！
+            <p class="text-base text-slate-700 leading-relaxed pl-11 font-normal">
+              靠「大戶拆小戶」撐起買氣有一個物理極限：每戶人數不可能無限縮小到 1.0 人以下。<span class="font-semibold text-slate-900">一旦未來單身與分戶潮達到飽和，加上每年少子化（新生兒跌破 13 萬）與高齡凋零擴大，「人口負成長的實質巨浪」才會真正拍在沙灘上</span>——屆時缺乏產業流入的外圍重劃區，將首當其衝面臨無人接盤的困境！
             </p>
           </div>
         </div>
@@ -717,35 +715,35 @@
     <!-- ===================================================================== -->
     <div id="tab-panel-2" class="hidden space-y-4">
       <!-- Timeline Player Bar (2016 - 2025 時間軸推進器置頂) -->
-      <div class="soft-card rounded-2xl p-4 border-2 border-sky-200 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <button id="btn-timeline-play" onclick="toggleTimelinePlayback()" class="px-4 py-2.5 rounded-xl font-semibold text-[15px] sm:text-base bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md hover:opacity-95 transition flex items-center gap-2">
+      <div class="soft-card rounded-2xl p-4 border border-sky-200 flex flex-col xl:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="btn-timeline-play" onclick="toggleTimelinePlayback()" class="px-4 py-2.5 rounded-xl font-semibold text-[15px] bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-sm hover:opacity-95 transition flex items-center gap-2 whitespace-nowrap">
             <span id="timeline-play-icon">▶</span>
-            <span id="timeline-play-text">自動播放歷年演變 (2016➔2025)</span>
+            <span id="timeline-play-text">自動播放演變 (2016➔2025)</span>
           </button>
-          <div class="px-3.5 py-1.5 rounded-xl bg-sky-100 border border-sky-300 text-center">
-            <div class="text-sm font-bold text-sky-800 uppercase">當前沙盤年份</div>
-            <div id="timeline-year-display" class="text-2xl font-bold text-sky-950">2025 年</div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-sky-100 border border-sky-200 text-center whitespace-nowrap">
+            <div class="text-sm text-sky-800">當前沙盤年份</div>
+            <div id="timeline-year-display" class="text-xl font-bold text-sky-950">2025 年</div>
           </div>
         </div>
 
-        <div class="flex-1 w-full max-w-2xl px-2">
+        <div class="flex-1 w-full px-2">
           <input id="timeline-year-slider" type="range" min="2016" max="2025" step="1" value="2025" oninput="onTimelineYearChange(this.value)" class="w-full h-2.5 bg-sky-200 rounded-lg cursor-pointer" />
-          <div class="flex justify-between text-sm font-bold text-slate-600 mt-1.5">
-            <span onclick="onTimelineYearChange(2016)" class="cursor-pointer hover:text-sky-700">2016</span>
-            <span onclick="onTimelineYearChange(2017)" class="cursor-pointer hover:text-sky-700">2017</span>
-            <span onclick="onTimelineYearChange(2018)" class="cursor-pointer hover:text-sky-700">2018</span>
-            <span onclick="onTimelineYearChange(2019)" class="cursor-pointer hover:text-sky-700">2019(人口頂)</span>
-            <span onclick="onTimelineYearChange(2020)" class="cursor-pointer hover:text-sky-700">2020</span>
-            <span onclick="onTimelineYearChange(2021)" class="cursor-pointer hover:text-sky-700">2021(房地合一2.0)</span>
-            <span onclick="onTimelineYearChange(2022)" class="cursor-pointer hover:text-sky-700">2022</span>
-            <span onclick="onTimelineYearChange(2023)" class="cursor-pointer hover:text-sky-700">2023(新青安)</span>
-            <span onclick="onTimelineYearChange(2024)" class="cursor-pointer hover:text-sky-700">2024</span>
-            <span onclick="onTimelineYearChange(2025)" class="cursor-pointer hover:text-sky-700 text-rose-700">2025(最新)</span>
+          <div class="flex justify-between text-[13px] font-medium text-slate-600 mt-1.5 gap-1">
+            <span onclick="onTimelineYearChange(2016)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2016</span>
+            <span onclick="onTimelineYearChange(2017)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2017</span>
+            <span onclick="onTimelineYearChange(2018)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2018</span>
+            <span onclick="onTimelineYearChange(2019)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2019頂峰</span>
+            <span onclick="onTimelineYearChange(2020)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2020</span>
+            <span onclick="onTimelineYearChange(2021)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2021房地2.0</span>
+            <span onclick="onTimelineYearChange(2022)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2022</span>
+            <span onclick="onTimelineYearChange(2023)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2023新青安</span>
+            <span onclick="onTimelineYearChange(2024)" class="cursor-pointer hover:text-sky-700 whitespace-nowrap">2024</span>
+            <span onclick="onTimelineYearChange(2025)" class="cursor-pointer hover:text-sky-700 text-rose-700 font-semibold whitespace-nowrap">2025最新</span>
           </div>
         </div>
 
-        <div id="timeline-milestone-badge" class="text-[15px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl max-w-xs">
+        <div id="timeline-milestone-badge" class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl xl:max-w-sm">
           📌 2025：每戶人口跌破2.5人(2.47人)，待售餘屋破10.8萬宅
         </div>
       </div>
@@ -754,16 +752,16 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
         <!-- Left Column (3 cols): 沙盤功能與鏡頭控制列 -->
-        <div class="lg:col-span-3 flex flex-col justify-between space-y-4">
-          <div class="soft-card rounded-2xl p-4 space-y-4 border-t-4 border-t-indigo-600">
+        <div class="lg:col-span-3 flex flex-col">
+          <div class="soft-card rounded-2xl p-4 space-y-4 border-t-4 border-t-indigo-600 flex-1">
             <div>
-              <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-900 text-sm font-semibold">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-900 text-sm font-semibold">
                 🎛️ 3D 沙盤操作控制區
               </span>
-              <h2 class="text-lg font-semibold text-slate-900 mt-1.5">
+              <h2 class="text-lg font-bold text-slate-900 mt-1.5">
                 台灣歷年空屋與餘屋 3D 沙盤
               </h2>
-              <div id="lod-status-badge" class="mt-2 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 border border-sky-300 text-[15px] font-semibold leading-snug">
+              <div id="lod-status-badge" class="mt-2 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 border border-sky-200 text-[15px] font-medium leading-snug">
                 目前視角：🗺️ 全台 22 縣市堆疊總合柱
               </div>
             </div>
@@ -772,10 +770,10 @@
             <div class="space-y-1.5 pt-2 border-t border-sky-100">
               <div class="text-[15px] font-semibold text-slate-700">① 選擇 3D 沙盤模式：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-3d-mode-map" onclick="switch3DViewMode('geo_map')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-indigo-700 text-white shadow-sm transition">
+                <button id="btn-3d-mode-map" onclick="switch3DViewMode('geo_map')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-medium bg-indigo-700 text-white shadow-sm transition">
                   🗺️ 3D 台灣地圖沙盤 (縣市⇄鄉鎮)
                 </button>
-                <button id="btn-3d-mode-grid" onclick="switch3DViewMode('matrix_grid')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
+                <button id="btn-3d-mode-grid" onclick="switch3DViewMode('matrix_grid')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-medium bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
                   🧊 3D 歷年×縣市棋盤矩陣
                 </button>
               </div>
@@ -785,10 +783,10 @@
             <div class="space-y-1.5 pt-2 border-t border-sky-100">
               <div class="text-[15px] font-semibold text-slate-700">② 選擇立體柱高度指標 (Z軸)：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-3d-vacancy" onclick="switch3DMetric('low_use_count')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-sky-700 text-white shadow-sm transition">
+                <button id="btn-3d-vacancy" onclick="switch3DMetric('low_use_count')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-medium bg-sky-700 text-white shadow-sm transition">
                   ⚡ 低度用電 (空屋) 棟數
                 </button>
-                <button id="btn-3d-unsold" onclick="switch3DMetric('unsold_new_housing')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
+                <button id="btn-3d-unsold" onclick="switch3DMetric('unsold_new_housing')" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-medium bg-white text-slate-700 border border-sky-300 hover:bg-sky-50 transition">
                   🏗️ 建商待售新成屋存量
                 </button>
               </div>
@@ -798,22 +796,22 @@
             <div class="space-y-1.5 pt-2 border-t border-sky-100">
               <div class="text-[15px] font-semibold text-slate-700">③ 縮放層級與區域快速定位：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-lod-county" onclick="setMapLODLevel('county', null)" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-sky-700 text-white shadow-sm transition">
+                <button id="btn-lod-county" onclick="setMapLODLevel('county', null)" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-medium bg-sky-700 text-white shadow-sm transition">
                   🌏 縮小看全台：22 縣市堆疊總合柱
                 </button>
-                <button id="btn-lod-town" onclick="setMapLODLevel('township', null)" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-sky-900 border border-sky-300 hover:bg-sky-100 transition">
+                <button id="btn-lod-town" onclick="setMapLODLevel('township', null)" class="w-full text-left px-3 py-2 rounded-xl text-[15px] font-medium bg-white text-sky-900 border border-sky-300 hover:bg-sky-100 transition">
                   🏘️ 放大看明細：展開 56 鄉鎮市區柱
                 </button>
               </div>
-              <div class="pt-1 text-sm font-bold text-slate-500">區域特寫鏡頭 (直接展開鄉鎮柱)：</div>
+              <div class="pt-1 text-sm font-medium text-slate-500">區域特寫鏡頭 (直接展開鄉鎮柱)：</div>
               <div class="grid grid-cols-1 gap-1.5">
-                <button onclick="focusTaiwanRegion('north')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-semibold transition">
+                <button onclick="focusTaiwanRegion('north')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-normal transition">
                   📍 北北基桃 (林口/淡水/青埔/竹北)
                 </button>
-                <button onclick="focusTaiwanRegion('central')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-semibold transition">
+                <button onclick="focusTaiwanRegion('central')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-normal transition">
                   📍 竹苗中彰 (西屯/北屯/清水/烏日)
                 </button>
-                <button onclick="focusTaiwanRegion('south')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-semibold transition">
+                <button onclick="focusTaiwanRegion('south')" class="w-full text-left px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[15px] font-normal transition">
                   📍 雲嘉南高屏 (善化/永康/楠梓/橋頭)
                 </button>
               </div>
@@ -821,11 +819,11 @@
 
             <!-- 4. 視角旋轉開關 -->
             <div class="pt-2 border-t border-sky-100">
-              <button onclick="toggle3DAutoRotate()" id="btn-3d-rotate" class="w-full text-center px-3 py-2 rounded-xl text-[15px] font-bold bg-white text-slate-700 border border-sky-300 hover:bg-sky-100 transition">
+              <button onclick="toggle3DAutoRotate()" id="btn-3d-rotate" class="w-full text-center px-3 py-2 rounded-xl text-[15px] font-medium bg-white text-slate-700 border border-sky-300 hover:bg-sky-100 transition">
                 🔄 自動旋轉：目前關閉 (點擊開啟)
               </button>
-              <p class="text-sm text-slate-500 mt-1.5 leading-snug">
-                💡 提示：直接在地圖上按住滑鼠左鍵可自由調整傾角，滾輪往前推即可展開鄉鎮柱。
+              <p class="text-sm text-slate-500 mt-1.5 leading-snug font-normal">
+                💡 提示：直接在地圖上按住滑鼠左鍵可調整傾角，滾輪往前推即可展開鄉鎮柱。
               </p>
             </div>
           </div>
@@ -837,32 +835,32 @@
         </div>
 
         <!-- Right Column (3 cols): 縣市堆疊明細 + 判讀指南 -->
-        <div class="lg:col-span-3 flex flex-col justify-between space-y-4">
+        <div class="lg:col-span-3 flex flex-col justify-between gap-4">
           <div id="map-selected-breakdown" class="soft-card rounded-2xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200">
-            <div class="text-[15px] font-semibold text-indigo-900 mb-1.5 border-b border-sky-200 pb-1.5">
-              📊 縣市內各鄉鎮堆疊明細 (點擊柱子查看)
+            <div class="text-base font-bold text-indigo-900 mb-1.5 border-b border-sky-200 pb-1.5">
+              📊 縣市內各鄉鎮堆疊明細
             </div>
-            <div id="map-breakdown-content" class="text-[15px] text-slate-700 space-y-1 leading-relaxed">
+            <div id="map-breakdown-content" class="text-[15px] text-slate-700 space-y-1 leading-relaxed font-normal">
               點擊中間地圖上的任一縣市或鄉鎮立體柱，此處將即時列出該縣市底下各鄉鎮市區的空屋與待售新成屋堆疊貢獻排行。
             </div>
           </div>
 
           <div class="soft-card rounded-2xl p-4 space-y-2.5 flex-1">
-            <h3 class="text-base font-semibold text-slate-900 border-b border-sky-100 pb-2">
+            <h3 class="text-base font-bold text-slate-900 border-b border-sky-100 pb-2">
               🗺️ 縣市堆疊 ⇄ 鄉鎮拆解判讀指南
             </h3>
-            <div class="space-y-2.5 text-[15px] text-slate-700 leading-relaxed">
+            <div class="space-y-2.5 text-[15px] text-slate-700 leading-relaxed font-normal">
               <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
-                <strong class="text-sky-900 block mb-0.5">① 縮小時：22 縣市總合堆疊柱</strong>
-                當鏡頭拉遠看全台灣時，各縣市底下的鄉鎮數據會自動堆疊加總為一根縣市大柱（滑鼠移上可看各鄉鎮明細）。
+                <div class="font-semibold text-sky-900 mb-0.5">① 縮小時：22 縣市總合堆疊柱</div>
+                鏡頭拉遠看全台時，各縣市底下的鄉鎮數據會自動堆疊加總為一根縣市大柱（滑鼠移上可看各鄉鎮明細）。
               </div>
               <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                <strong class="text-emerald-900 block mb-0.5">② 滾輪放大 / 點擊柱子：展開鄉鎮柱</strong>
-                在地圖上<strong>滾輪往前推</strong>或<strong>點擊縣市柱</strong>，即自動拆開為各鄉鎮獨立柱（如臺中拆為<strong>北屯、西屯、南屯、清水、沙鹿、烏日、中區</strong>）。
+                <div class="font-semibold text-emerald-900 mb-0.5">② 滾輪放大 / 點擊柱子：展開鄉鎮柱</div>
+                在地圖上滾輪往前推或點擊縣市柱，即自動拆開為各鄉鎮獨立柱（如臺中拆為北屯、西屯、南屯、清水等）。
               </div>
               <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
-                <strong class="text-rose-800 block mb-0.5">③ 搭配頂部時間軸看「由藍轉紅」</strong>
-                按下頂部「▶ 自動播放歷年演變」，可觀察 2016–2019 年深藍平穩期，至 2021 年後重劃區柱子一邊長高、一邊轉為鮮紅色的量價背離過程。
+                <div class="font-semibold text-rose-800 mb-0.5">③ 搭配頂部時間軸看「由藍轉紅」</div>
+                按下頂部「▶ 自動播放演變」，可觀察 2016–2019 年深藍平穩期，至 2021 年後重劃區柱子長高轉紅的過程。
               </div>
             </div>
           </div>
@@ -876,27 +874,27 @@
     <!-- ===================================================================== -->
     <div id="tab-panel-3" class="hidden space-y-6">
       <!-- Top Selector Bar -->
-      <div class="soft-panel-blue rounded-2xl p-6 border-l-4 border-l-emerald-600 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="soft-panel-blue rounded-2xl p-5 border-l-4 border-l-emerald-600 shadow-sm">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-[15px] font-bold">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-700 text-white text-sm font-semibold">
               單區白話體檢卡 ｜ 免看複雜統計圖表・一鍵產出診斷成績單
             </span>
-            <h2 class="text-2xl sm:text-[26px] font-semibold text-slate-900 mt-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">
               你的行政區會跌嗎？選擇縣市與行政區，立即查看白話體檢報告
             </h2>
           </div>
 
           <!-- Dropdown Selectors -->
-          <div class="flex flex-wrap items-center gap-3 bg-white p-3 rounded-2xl border border-sky-200 shadow-sm">
+          <div class="flex flex-wrap items-center gap-3 bg-white p-3 rounded-xl border border-sky-200 shadow-sm shrink-0">
             <div class="flex items-center gap-2">
-              <label for="diag-county-select" class="text-[15px] font-bold text-slate-700">1. 選擇縣市：</label>
-              <select id="diag-county-select" onchange="onDiagCountyChange()" class="bg-sky-50 border border-sky-300 text-base font-bold text-slate-900 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-600">
+              <label for="diag-county-select" class="text-[15px] font-medium text-slate-700 whitespace-nowrap">1. 選擇縣市：</label>
+              <select id="diag-county-select" onchange="onDiagCountyChange()" class="bg-sky-50 border border-sky-300 text-base font-semibold text-slate-900 rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-600">
               </select>
             </div>
             <div class="flex items-center gap-2">
-              <label for="diag-town-select" class="text-[15px] font-bold text-slate-700">2. 選擇行政區：</label>
-              <select id="diag-town-select" onchange="renderDistrictHealthCard()" class="bg-sky-50 border border-sky-300 text-base font-bold text-sky-900 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-600">
+              <label for="diag-town-select" class="text-[15px] font-medium text-slate-700 whitespace-nowrap">2. 選擇行政區：</label>
+              <select id="diag-town-select" onchange="renderDistrictHealthCard()" class="bg-sky-50 border border-sky-300 text-base font-semibold text-sky-900 rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-600">
               </select>
             </div>
           </div>
@@ -904,67 +902,67 @@
 
         <!-- Quick Pick Popular Districts -->
         <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-sky-200/80 text-[15px]">
-          <span class="font-bold text-slate-700">🔥 熱門體驗一鍵診斷：</span>
-          <button onclick="quickSelectDistrict('66000', '66000060')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺中市・西屯區</button>
-          <button onclick="quickSelectDistrict('66000', '66000120')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺中市・清水區</button>
-          <button onclick="quickSelectDistrict('66000', '66000080')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺中市・北屯區</button>
-          <button onclick="quickSelectDistrict('10004', '10004010')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">新竹縣・竹北市</button>
-          <button onclick="quickSelectDistrict('68000', '68000020')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">桃園市・中壢區(青埔)</button>
-          <button onclick="quickSelectDistrict('65000', '65000100')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">新北市・淡水區</button>
-          <button onclick="quickSelectDistrict('63000', '63000030')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺北市・大安區</button>
-          <button onclick="quickSelectDistrict('67000', '67000190')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">臺南市・善化區</button>
-          <button onclick="quickSelectDistrict('10002', '10002050')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-semibold transition">宜蘭縣・礁溪鄉</button>
+          <span class="font-semibold text-slate-700">🔥 熱門一鍵診斷：</span>
+          <button onclick="quickSelectDistrict('66000', '66000060')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">臺中市・西屯區</button>
+          <button onclick="quickSelectDistrict('66000', '66000120')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">臺中市・清水區</button>
+          <button onclick="quickSelectDistrict('66000', '66000080')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">臺中市・北屯區</button>
+          <button onclick="quickSelectDistrict('10004', '10004010')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">新竹縣・竹北市</button>
+          <button onclick="quickSelectDistrict('68000', '68000020')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">桃園市・中壢區(青埔)</button>
+          <button onclick="quickSelectDistrict('65000', '65000100')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">新北市・淡水區</button>
+          <button onclick="quickSelectDistrict('63000', '63000030')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">臺北市・大安區</button>
+          <button onclick="quickSelectDistrict('67000', '67000190')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">臺南市・善化區</button>
+          <button onclick="quickSelectDistrict('10002', '10002050')" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 text-slate-800 border border-sky-300 font-medium transition">宜蘭縣・礁溪鄉</button>
         </div>
       </div>
 
       <!-- Health Report Card Container -->
-      <div class="soft-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-sky-200">
+      <div class="soft-card rounded-2xl p-6 space-y-6 border border-sky-200">
         <!-- 1. Header & Traffic Light Status -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-sky-100">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sky-100">
           <div>
-            <div class="flex items-center gap-2 text-[15px] font-bold text-sky-700 uppercase tracking-wider">
+            <div class="flex flex-wrap items-center gap-2 text-[15px] font-medium text-sky-700">
               <span id="hc-region-tag">都會蛋黃核心區</span>
               <span>｜</span>
               <span id="hc-quadrant-tag">Q3_成熟蛋黃穩健區</span>
             </div>
-            <h3 id="hc-district-title" class="text-[26px] sm:text-3xl font-bold text-slate-900 mt-1">
+            <h3 id="hc-district-title" class="text-2xl sm:text-[26px] font-bold text-slate-900 mt-1">
               臺中市・西屯區 房市體檢成績單
             </h3>
-            <p id="hc-price-subtitle" class="text-base text-slate-600 mt-1">
+            <p id="hc-price-subtitle" class="text-base text-slate-600 mt-1 font-normal">
               最新實價登錄單價中位數：<strong class="text-slate-900">-- 萬/坪</strong>（近 5 年房價累計漲幅 <strong class="text-emerald-700">--%</strong>）
             </p>
           </div>
 
           <!-- Traffic Light Box -->
-          <div id="hc-light-box" class="px-6 py-4 rounded-2xl border-2 flex items-center gap-4 shadow-sm">
+          <div id="hc-light-box" class="px-5 py-3.5 rounded-2xl border-2 flex items-center gap-4 shadow-sm shrink-0">
             <div id="hc-light-icon" class="text-4xl">🟢</div>
             <div>
-              <div class="text-[15px] font-bold uppercase tracking-wider opacity-80">綜合健康狀態燈號</div>
-              <div id="hc-light-title" class="text-xl sm:text-2xl font-bold">綠燈：剛需健康支撐區</div>
-              <div id="hc-light-desc" class="text-[15px] mt-0.5">自住點燈率高、去化動能穩健</div>
+              <div class="text-sm font-medium uppercase tracking-wider opacity-80">綜合健康狀態燈號</div>
+              <div id="hc-light-title" class="text-xl font-bold">綠燈：剛需健康支撐區</div>
+              <div id="hc-light-desc" class="text-[15px] mt-0.5 font-normal">自住點燈率高、去化動能穩健</div>
             </div>
           </div>
         </div>
 
         <!-- 2. Three Plain-Language Indicators (三大白話指標) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Indicator 1: 家戶人口吸納力 -->
           <div class="rounded-2xl p-5 bg-sky-50/70 border border-sky-200 flex flex-col justify-between space-y-3">
             <div>
-              <div class="flex items-center justify-between">
-                <span class="text-[15px] font-semibold text-sky-900 bg-sky-200/80 px-2.5 py-1 rounded-md">
+              <div class="flex flex-col gap-1.5 items-start">
+                <span class="text-[15px] font-semibold text-sky-900 bg-sky-200/80 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                   白話指標 ①：家戶人口吸納力
                 </span>
-                <span id="hc-ind1-level" class="text-xl font-bold text-sky-800">高 (強勁流入)</span>
+                <span id="hc-ind1-level" class="text-lg font-bold text-sky-800 whitespace-nowrap">高 (強勁流入)</span>
               </div>
-              <div id="hc-ind1-main" class="text-[26px] font-bold text-slate-900 mt-3">
+              <div id="hc-ind1-main" class="text-2xl font-bold text-slate-900 mt-2.5">
                 戶數年成長 +1.85%
               </div>
-              <div id="hc-ind1-sub" class="text-[15px] font-semibold text-slate-600 mt-1">
+              <div id="hc-ind1-sub" class="text-[15px] text-slate-600 mt-1 font-normal">
                 總戶數 -- 戶 ｜ 平均每戶 -- 人（5年縮小 --%）
               </div>
             </div>
-            <p id="hc-ind1-explain" class="text-[15px] sm:text-base text-slate-700 bg-white p-3.5 rounded-xl border border-sky-100 leading-relaxed">
+            <p id="hc-ind1-explain" class="text-base text-slate-700 bg-white p-3.5 rounded-xl border border-sky-100 leading-relaxed font-normal">
               --
             </p>
           </div>
@@ -972,20 +970,20 @@
           <!-- Indicator 2: 夜間點燈率 (低度用電比率) -->
           <div class="rounded-2xl p-5 bg-amber-50/70 border border-amber-200 flex flex-col justify-between space-y-3">
             <div>
-              <div class="flex items-center justify-between">
-                <span class="text-[15px] font-semibold text-amber-900 bg-amber-200/80 px-2.5 py-1 rounded-md">
+              <div class="flex flex-col gap-1.5 items-start">
+                <span class="text-[15px] font-semibold text-amber-900 bg-amber-200/80 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                   白話指標 ②：夜間點燈率與空屋體感
                 </span>
-                <span id="hc-ind2-level" class="text-xl font-bold text-amber-800">點燈率 91.2%</span>
+                <span id="hc-ind2-level" class="text-lg font-bold text-amber-800 whitespace-nowrap">點燈率 91.2%</span>
               </div>
-              <div id="hc-ind2-main" class="text-2xl sm:text-[26px] font-bold text-slate-900 mt-3">
+              <div id="hc-ind2-main" class="text-2xl font-bold text-slate-900 mt-2.5">
                 每 10 間房有 0.9 間沒人用電
               </div>
               <!-- 10 Houses Visual Icons -->
-              <div id="hc-houses-visual" class="flex items-center gap-1.5 text-2xl mt-2 py-1.5 px-3 bg-white rounded-xl border border-amber-100">
+              <div id="hc-houses-visual" class="flex flex-wrap items-center gap-1.5 text-xl mt-2 py-2 px-3 bg-white rounded-xl border border-amber-100">
               </div>
             </div>
-            <p id="hc-ind2-explain" class="text-[15px] sm:text-base text-slate-700 bg-white p-3.5 rounded-xl border border-amber-100 leading-relaxed">
+            <p id="hc-ind2-explain" class="text-base text-slate-700 bg-white p-3.5 rounded-xl border border-amber-100 leading-relaxed font-normal">
               --
             </p>
           </div>
@@ -993,34 +991,34 @@
           <!-- Indicator 3: 建商存貨壓力 -->
           <div class="rounded-2xl p-5 bg-rose-50/70 border border-rose-200 flex flex-col justify-between space-y-3">
             <div>
-              <div class="flex items-center justify-between">
-                <span class="text-[15px] font-semibold text-rose-900 bg-rose-200/80 px-2.5 py-1 rounded-md">
+              <div class="flex flex-col gap-1.5 items-start">
+                <span class="text-[15px] font-semibold text-rose-900 bg-rose-200/80 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                   白話指標 ③：建商新屋存貨壓力
                 </span>
-                <span id="hc-ind3-level" class="text-xl font-bold text-rose-800">中度水位</span>
+                <span id="hc-ind3-level" class="text-lg font-bold text-rose-800 whitespace-nowrap">中度水位</span>
               </div>
-              <div id="hc-ind3-main" class="text-[26px] font-bold text-slate-900 mt-3">
+              <div id="hc-ind3-main" class="text-2xl font-bold text-slate-900 mt-2.5">
                 待售新成屋 -- 宅
               </div>
-              <div id="hc-ind3-sub" class="text-[15px] font-semibold text-slate-600 mt-1">
+              <div id="hc-ind3-sub" class="text-[15px] text-slate-600 mt-1 font-normal">
                 空屋壓力係數：-- ｜ 存量占全區住宅稅籍 --%
               </div>
             </div>
-            <p id="hc-ind3-explain" class="text-[15px] sm:text-base text-slate-700 bg-white p-3.5 rounded-xl border border-rose-100 leading-relaxed">
+            <p id="hc-ind3-explain" class="text-base text-slate-700 bg-white p-3.5 rounded-xl border border-rose-100 leading-relaxed font-normal">
               --
             </p>
           </div>
         </div>
 
         <!-- 3. Consultant Plain-Spoken Conclusion Box (顧問大白話總結) -->
-        <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-100/90 via-blue-50 to-indigo-100/80 border-2 border-sky-300 shadow-sm">
-          <div class="flex items-center gap-2 text-base font-bold text-sky-900 mb-2">
-            <span>🎙️ 首席顧問大白話總結與實戰建議 (Executive Plain-Language Verdict)</span>
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-300 shadow-sm">
+          <div class="flex items-center gap-2 text-[15px] font-semibold text-sky-900 mb-1.5">
+            <span>🎙️ 首席顧問大白話總結與實戰建議</span>
           </div>
-          <p id="hc-consultant-summary" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+          <p id="hc-consultant-summary" class="text-lg font-semibold text-slate-900 leading-relaxed">
             --
           </p>
-          <p id="hc-consultant-detail" class="text-[15px] sm:text-base text-slate-700 mt-2 leading-relaxed">
+          <p id="hc-consultant-detail" class="text-base text-slate-700 mt-2 leading-relaxed font-normal">
             --
           </p>
         </div>
