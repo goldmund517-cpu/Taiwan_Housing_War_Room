@@ -1,0 +1,4 @@
+2026-10-25 20:17:00,350 | INFO | housing_pipeline.main | === 啟動「台灣房市空屋率、家戶結構與房價矛盾分析戰情室」資料管線 ===
+2026-10-25 20:17:02,054 | INFO | housing_pipeline.client | [RateLimiter] Reached 30 req/min cap; sleeping 58.47s
+2026-10-25 20:18:49,945 | INFO | housing_pipeline.main | === 啟動「台灣房市空屋率、家戶結構與房價矛盾分析戰情室」資料管線 ===
+2026-10-25 20:18:59,317 | INFO | housing_pipeline.main | 管線執行完成！批次處理=190 | 跳過已完成批次=30 | 寫入總筆數=455 | 記憶體峰值=45.00 MB (< 512 MB)
