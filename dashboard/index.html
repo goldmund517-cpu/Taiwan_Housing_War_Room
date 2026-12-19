@@ -18,7 +18,7 @@
       font-size: 16px;
     }
     body {
-      background: linear-gradient(160deg, #f0f6ff 0%, #f7faff 50%, #ebf3fd 100%);
+      background: linear-gradient(160deg, #dce6f2 0%, #e4edf7 50%, #d8e3f0 100%);
       background-attachment: fixed;
       color: #1e293b;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, sans-serif;
@@ -28,15 +28,15 @@
       overflow-x: hidden;
     }
     .soft-card {
-      background: rgba(255, 255, 255, 0.98);
-      border: 1px solid #d4e3f5;
-      box-shadow: 0 2px 14px -3px rgba(12, 74, 110, 0.05);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .soft-panel-blue {
-      background: linear-gradient(135deg, #ffffff 0%, #f4f9ff 100%);
-      border: 1px solid #c3dcf7;
-      box-shadow: 0 3px 16px -4px rgba(12, 74, 110, 0.06);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .card-hover-sky:hover,
     .card-hover-amber:hover,
@@ -101,8 +101,8 @@
     <div class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center shadow-sm font-bold text-white text-base shrink-0">
-            TW
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0369a1] flex items-center justify-center shadow-sm font-bold text-white text-[15px] tracking-wider shrink-0 border border-sky-300/30">
+            房研
           </div>
           <div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -661,7 +661,7 @@
             <p class="text-[15px] text-slate-600 mt-1 font-normal">
               一眼看懂：當「每戶人數」從 2.8 人縮小到 2.47 人，同樣 2,300 多萬人需要多少間房子？
             </p>
-            <div id="chart-story-compare" class="w-full h-[380px] mt-4 bg-sky-50/50 rounded-xl border border-sky-100 p-3"></div>
+            <div id="chart-story-compare" class="w-full h-[380px] mt-3 bg-white rounded-xl p-1"></div>
           </div>
 
           <!-- Visual Math Box -->
@@ -923,15 +923,15 @@
 
       <!-- Health Report Card Container -->
       <div class="soft-card rounded-2xl p-6 space-y-6 border border-sky-200">
-        <!-- 1. Header & Traffic Light Status -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sky-100">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 text-[15px] font-medium text-sky-700">
+        <!-- 1. Header & Traffic Light Status (Compact 7:5 Grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pb-4 border-b border-slate-200">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2 text-[15px] font-medium text-sky-800">
               <span id="hc-region-tag">都會蛋黃核心區</span>
-              <span>｜</span>
+              <span class="text-slate-300">｜</span>
               <span id="hc-quadrant-tag">Q3_成熟蛋黃穩健區</span>
             </div>
-            <h3 id="hc-district-title" class="text-2xl sm:text-[26px] font-bold text-slate-900 mt-1">
+            <h3 id="hc-district-title" class="text-2xl sm:text-[26px] font-bold text-slate-900 mt-0.5">
               臺中市・西屯區 房市體檢成績單
             </h3>
             <p id="hc-price-subtitle" class="text-base text-slate-600 mt-1 font-normal">
@@ -940,12 +940,14 @@
           </div>
 
           <!-- Traffic Light Box -->
-          <div id="hc-light-box" class="px-5 py-3 rounded-xl border-2 flex items-center gap-3.5 shadow-sm shrink-0">
-            <div id="hc-light-icon" class="text-4xl">🟢</div>
-            <div>
-              <div class="text-sm font-medium uppercase tracking-wider opacity-80">綜合健康狀態燈號</div>
-              <div id="hc-light-title" class="text-xl font-bold">綠燈：剛需健康支撐區</div>
-              <div id="hc-light-desc" class="text-[15px] mt-0.5 font-normal">自住點燈率高、去化動能穩健</div>
+          <div class="lg:col-span-5">
+            <div id="hc-light-box" class="w-full px-4 py-3 rounded-xl border-2 flex items-center gap-3.5 shadow-sm">
+              <div id="hc-light-icon" class="text-4xl shrink-0">🟢</div>
+              <div>
+                <div class="text-sm font-medium opacity-80">綜合健康狀態燈號</div>
+                <div id="hc-light-title" class="text-lg sm:text-xl font-bold leading-snug">綠燈：剛需健康支撐區</div>
+                <div id="hc-light-desc" class="text-[15px] mt-0.5 font-normal">自住點燈率高、去化動能穩健</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1905,80 +1907,74 @@
           trigger: 'axis',
           axisPointer: { type: 'shadow' },
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
-          borderColor: '#93c5fd',
+          borderColor: '#cbd5e1',
           borderWidth: 1.5,
           textStyle: { color: '#0f172a', fontSize: 13 }
         },
         legend: {
-          top: 6,
-          textStyle: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' }
+          top: 4,
+          textStyle: { color: '#0f172a', fontSize: 13.5, fontWeight: '500' }
         },
         grid: {
           left: '10%',
-          right: '10%',
-          top: '18%',
+          right: '5%',
+          top: '22%',
           bottom: '12%'
         },
         xAxis: {
           type: 'category',
-          data: ['全台總人口 (萬人)', '全台總戶數 (萬戶)', '1~2人小家戶占比 (%)'],
-          axisLabel: { color: '#0f172a', fontSize: 14, fontWeight: 'bold' },
-          axisLine: { lineStyle: { color: '#64748b' } }
+          data: ['全台總人口 (萬人)', '全台總戶數 (萬戶)', '1~2人小家戶 (%)'],
+          axisLabel: { color: '#0f172a', fontSize: 13, fontWeight: '600', interval: 0 },
+          axisLine: { lineStyle: { color: '#94a3b8' } }
         },
-        yAxis: [
-          {
-            type: 'value',
-            name: '數量 / 萬單位',
-            min: 0,
-            max: 2500,
-            nameTextStyle: { color: '#1e293b', fontWeight: 'bold' },
-            splitLine: { lineStyle: { color: '#dbeafe' } },
-            axisLabel: { color: '#334155', fontSize: 13, fontWeight: '500' }
-          },
-          {
-            type: 'value',
-            name: '每戶平均人口 (人)',
-            min: 2.0,
-            max: 3.0,
-            nameTextStyle: { color: '#b45309', fontWeight: 'bold' },
-            splitLine: { show: false },
-            axisLabel: { color: '#b45309', fontWeight: 'bold', formatter: '{value}人' }
-          }
-        ],
+        yAxis: {
+          type: 'value',
+          name: '數量 / 萬單位',
+          min: 0,
+          max: 2800,
+          nameTextStyle: { color: '#334155', fontSize: 13, fontWeight: '600' },
+          splitLine: { lineStyle: { color: '#e2e8f0' } },
+          axisLabel: { color: '#475569', fontSize: 13 }
+        },
         series: [
           {
             name: '2015–2016 十年前基準',
             type: 'bar',
-            barWidth: '28%',
+            barWidth: 34,
+            barGap: '45%',
             data: [2354.0, 856.2, 47.8],
-            itemStyle: { color: '#64748b', borderRadius: [6, 6, 0, 0] },
+            itemStyle: { color: '#64748b', borderRadius: [5, 5, 0, 0] },
             label: {
               show: true,
               position: 'top',
-              color: '#334155',
-              fontWeight: 'bold',
-              fontSize: 13
+              color: '#475569',
+              fontWeight: '600',
+              fontSize: 12.5,
+              formatter: function (p) {
+                return p.dataIndex === 2 ? p.value + '%' : p.value.toLocaleString();
+              }
             }
           },
           {
             name: '2025 最新現況',
             type: 'bar',
-            barWidth: '28%',
+            barWidth: 34,
             data: [
-              { value: 2336.2, itemStyle: { color: '#10b981', borderRadius: [6, 6, 0, 0] } },
-              { value: 944.8, itemStyle: { color: '#e11d48', borderRadius: [6, 6, 0, 0] } },
-              { value: 58.9, itemStyle: { color: '#0284c7', borderRadius: [6, 6, 0, 0] } }
+              { value: 2336.2, itemStyle: { color: '#10b981', borderRadius: [5, 5, 0, 0] } },
+              { value: 944.8, itemStyle: { color: '#e11d48', borderRadius: [5, 5, 0, 0] } },
+              { value: 58.9, itemStyle: { color: '#0284c7', borderRadius: [5, 5, 0, 0] } }
             ],
             label: {
               show: true,
               position: 'top',
               color: '#0f172a',
-              fontWeight: '900',
-              fontSize: 14,
+              fontWeight: '700',
+              fontSize: 12.5,
+              lineHeight: 16,
               formatter: function (p) {
-                if (p.dataIndex === 0) return p.value + '萬 (▼減)';
-                if (p.dataIndex === 1) return p.value + '萬 (▲暴增)';
-                return p.value + '% (▲過半)';
+                if (p.dataIndex === 0) return p.value + '\n(▼減少)';
+                if (p.dataIndex === 1) return p.value + '\n(▲暴增)';
+                return p.value + '%\n(▲過半)';
               }
             }
           }
@@ -2747,19 +2743,19 @@
       const lightDesc = document.getElementById('hc-light-desc');
 
       if (d.quadrant_category === 'Q1_投機囤積高壓區' || d.vacancy_rate >= 13.5) {
-        lightBox.className = 'px-6 py-4 rounded-2xl border-2 bg-rose-50 border-rose-300 text-rose-950 flex items-center gap-4 shadow-sm';
+        lightBox.className = 'w-full px-4 py-3 rounded-xl border-2 bg-rose-50 border-rose-300 text-rose-950 flex items-center gap-3.5 shadow-sm';
         lightIcon.textContent = '🔴';
         lightTitle.textContent = d.quadrant_category === 'Q1_投機囤積高壓區'
           ? '紅燈：高空屋與重劃餘屋賣壓泡沫區'
           : '紅燈：高空置率結構性閒置警戒區';
         lightDesc.textContent = `低度用電比率達 ${d.vacancy_rate}%，待售新成屋 ${d.unsold_new_housing.toLocaleString()} 宅，籌碼鬆動風險高`;
       } else if (d.unsold_new_housing >= 2200 || d.vacancy_rate >= 10.0) {
-        lightBox.className = 'px-6 py-4 rounded-2xl border-2 bg-amber-50 border-amber-300 text-amber-950 flex items-center gap-4 shadow-sm';
+        lightBox.className = 'w-full px-4 py-3 rounded-xl border-2 bg-amber-50 border-amber-300 text-amber-950 flex items-center gap-3.5 shadow-sm';
         lightIcon.textContent = '🟡';
         lightTitle.textContent = '黃燈：推案交屋量偏高・議價空間擴大區';
         lightDesc.textContent = `剛需有支撐但新建餘屋達 ${d.unsold_new_housing.toLocaleString()} 宅，切忌追高`;
       } else {
-        lightBox.className = 'px-6 py-4 rounded-2xl border-2 bg-emerald-50 border-emerald-300 text-emerald-950 flex items-center gap-4 shadow-sm';
+        lightBox.className = 'w-full px-4 py-3 rounded-xl border-2 bg-emerald-50 border-emerald-300 text-emerald-950 flex items-center gap-3.5 shadow-sm';
         lightIcon.textContent = '🟢';
         lightTitle.textContent = '綠燈：自住剛需健康・籌碼穩健支撐區';
         lightDesc.textContent = `空屋率僅 ${d.vacancy_rate}%，自住點燈率逾 ${(100 - d.vacancy_rate).toFixed(1)}%`;
